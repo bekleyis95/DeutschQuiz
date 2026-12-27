@@ -6,10 +6,27 @@ import 'dart:math';
 
 import 'content.dart';
 
-enum Format { toEnglish, toGerman, type, article, gap, order }
+enum Format {
+  toEnglish,
+  toGerman,
+  type,
+  article,
+  gap,
+  cloze,
+  plural,
+  past,
+  order,
+  match,
+}
 
 class Question {
-  Question(this.item, this.format, this.options, {this.retry = false});
+  Question(
+    this.item,
+    this.format,
+    this.options, {
+    this.retry = false,
+    this.pairs = const [],
+  });
   final Item item;
   final Format format;
 
@@ -19,12 +36,19 @@ class Question {
   /// A second look at something missed earlier in the same round.
   final bool retry;
 
+  /// The words to pair up in [Format.match].
+  final List<Item> pairs;
+
   String get answer => switch (format) {
     Format.toEnglish => item.english,
     Format.toGerman => item.full,
     Format.type || Format.order => item.german,
     Format.article => item.article,
-    Format.gap => item.options.first,
+    Format.gap ||
+    Format.cloze ||
+    Format.plural ||
+    Format.past => item.options.first,
+    Format.match => '',
   };
 
   bool check(String given) => format == Format.type
@@ -128,6 +152,7 @@ class Engine {
           (i) =>
               i.level == level &&
               (i.skill == Skill.vocab || i.skill == Skill.grammar) &&
+              i.needs == null &&
               !used.contains(i.id),
         )
         .toList();
@@ -199,7 +224,44 @@ class Engine {
     picked
       ..remove(easiest)
       ..insert(0, easiest);
-    return picked.map(ask).toList();
+    final round = picked.map(ask).toList();
+    final finale = _match(bases);
+    if (finale != null) round.add(finale);
+    return round;
+  }
+
+  /// A quick pairing game with words you have already got right once.
+  Question? _match(Set<String> avoid) {
+    if (rounds == 0) return null;
+    final pool =
+        allItems
+            .where(
+              (i) =>
+                  i.id.startsWith('w:') &&
+                  (cards[i.id]?.box ?? 0) >= 1 &&
+                  !avoid.contains(i.base),
+            )
+            .toList()
+          ..shuffle(_rng);
+    if (pool.length < 4) return null;
+    final four = pool.take(4).toList();
+    final meanings = [for (final i in four) i.english]..shuffle(_rng);
+    return Question(four.first, Format.match, meanings, pairs: four);
+  }
+
+  /// Scores a pairing game. Mixed-up words come back in the next round.
+  int finishMatch(Question q, Set<String> missed) {
+    for (final id in missed) {
+      final c = cards[id]!;
+      c
+        ..wrong += 1
+        ..seen += 1
+        ..box = max(0, c.box - 1)
+        ..due = _now();
+    }
+    final points = (q.pairs.length - missed.length) * 4;
+    xp += points;
+    return points;
   }
 
   int _ease(Item i) => (cards[i.id]?.box ?? 0) * 10 - i.level;
@@ -226,7 +288,8 @@ class Engine {
               (i) =>
                   i.skill == s &&
                   cards[i.id] == null &&
-                  !bases.contains(i.base),
+                  !bases.contains(i.base) &&
+                  (i.needs == null || (cards[i.needs]?.box ?? 0) >= 1),
             )
             .toList()
           ..shuffle(_rng);
@@ -234,6 +297,10 @@ class Engine {
     final lvl = levelOf(s);
     // Too hard is worse than too easy, so going up costs double.
     int gap(Item i) => i.level > lvl ? (i.level - lvl) * 2 : lvl - i.level;
+    // Words you know open up new tasks. Mix those in, or the many untouched
+    // words would drown them.
+    final deeper = pool.where((i) => i.needs != null && gap(i) <= 1).toList();
+    if (deeper.isNotEmpty && _rng.nextDouble() < .45) return deeper.first;
     return pool.reduce((a, b) => gap(b) < gap(a) ? b : a);
   }
 
@@ -248,12 +315,12 @@ class Engine {
           'das',
         ], retry: retry);
       case Skill.grammar:
-        return Question(
-          i,
-          Format.gap,
-          [...i.options]..shuffle(_rng),
-          retry: retry,
-        );
+        final f = switch (i.id[0]) {
+          'p' => Format.plural,
+          't' => Format.past,
+          _ => Format.gap,
+        };
+        return Question(i, f, [...i.options]..shuffle(_rng), retry: retry);
       case Skill.order:
         final words = i.german.split(' ');
         final tiles = [...words];
@@ -262,16 +329,29 @@ class Engine {
         } while (tiles.join(' ') == i.german);
         return Question(i, Format.order, tiles, retry: retry);
       case Skill.vocab:
-        if (box >= 2 && !retry) return Question(i, Format.type, const []);
-        final f = box == 1 && !retry ? Format.toGerman : Format.toEnglish;
-        String show(Item x) => f == Format.toGerman ? x.full : x.english;
+        final cloze = i.id.startsWith('c:');
+        if (box >= 2 && !retry && !cloze) {
+          return Question(i, Format.type, const []);
+        }
+        final f = cloze
+            ? Format.cloze
+            : box == 1 && !retry
+            ? Format.toGerman
+            : Format.toEnglish;
+        String show(Item x) => switch (f) {
+          Format.cloze => x.id == i.id ? i.options.first : x.german,
+          Format.toGerman => x.full,
+          _ => x.english,
+        };
         final others =
             allItems
                 .where(
                   (x) =>
-                      x.skill == Skill.vocab &&
+                      x.id.startsWith('w:') &&
                       x.kind == i.kind &&
-                      x.id != i.id,
+                      x.base != i.base &&
+                      // In a sentence, a noun of another gender would stand out.
+                      (!cloze || x.article == i.article),
                 )
                 .toList()
               ..shuffle(_rng)

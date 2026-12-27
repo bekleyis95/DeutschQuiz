@@ -1,100 +1,65 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Schwarz, Rot, Gold.
+import 'engine.dart';
+
+/// Bauhaus primaries, plus one pink that would have annoyed them.
 abstract final class Pal {
-  static const bg = Color(0xFF15130F);
-  static const card = Color(0xFF26221B);
-  static const line = Color(0xFF433C30);
-  static const text = Color(0xFFFBF5E6);
-  static const dim = Color(0xFFB5AB97);
-  static const gold = Color(0xFFFFC83D);
-  static const red = Color(0xFFFF6B5E);
-  static const green = Color(0xFF6BD68A);
-  static const blue = Color(0xFF6FB4FF);
-
-  /// Fixed colours per gender, so the eye learns them too.
-  static Color? article(String a) =>
-      const {'der': blue, 'die': red, 'das': green}[a];
+  static const ink = Color(0xFF141418);
+  static const paper = Color(0xFFFFFCF4);
+  static const blue = Color(0xFF2357E8);
+  static const red = Color(0xFFDD3224);
+  static const yellow = Color(0xFFFFC61A);
+  static const pink = Color(0xFFFFB3CB);
+  static const green = Color(0xFF0C7A45);
+  static const dim = Color(0xFFB9B7B0);
+  static const faint = Color(0xFF44444C);
 }
 
-abstract final class Txt {
-  static const hero = TextStyle(
-    fontSize: 46,
-    height: 1.05,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -1,
-  );
-  static const prompt = TextStyle(
-    fontSize: 34,
-    height: 1.2,
-    fontWeight: FontWeight.w800,
-  );
-  static const title = TextStyle(fontSize: 18, fontWeight: FontWeight.w700);
-  static const body = TextStyle(fontSize: 16, height: 1.4, color: Pal.dim);
-}
+/// Each kind of task has its own world: background, then text on it.
+(Color, Color) worldOf(Format f) => switch (f) {
+  Format.toEnglish || Format.toGerman => (Pal.yellow, Pal.ink),
+  Format.type || Format.cloze => (const Color(0xFFFF8A3D), Pal.ink),
+  Format.article => (Pal.paper, Pal.ink),
+  Format.gap || Format.past => (Pal.blue, Pal.paper),
+  Format.plural => (const Color(0xFF9FD8C6), Pal.ink),
+  Format.order => (Pal.red, Pal.paper),
+  Format.match => (Pal.pink, Pal.ink),
+};
+
+/// Jost is a variable font, so weight has to be set on its axis too.
+TextStyle jost(double size, int weight, {Color? color, double height = 1.25}) =>
+    TextStyle(
+      fontFamily: 'Jost',
+      fontSize: size,
+      height: height,
+      color: color,
+      fontWeight: FontWeight.values[weight ~/ 100 - 1],
+      fontVariations: [FontVariation('wght', weight.toDouble())],
+    );
 
 ThemeData appTheme() => ThemeData(
   brightness: Brightness.dark,
-  scaffoldBackgroundColor: Pal.bg,
+  fontFamily: 'Jost',
+  scaffoldBackgroundColor: Pal.ink,
+  splashFactory: InkSparkle.splashFactory,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: Pal.gold,
+    seedColor: Pal.yellow,
     brightness: Brightness.dark,
-  ).copyWith(primary: Pal.gold, surface: Pal.bg, onSurface: Pal.text),
+  ).copyWith(primary: Pal.yellow, surface: Pal.ink, onSurface: Pal.paper),
 );
 
-class AppPage extends StatelessWidget {
-  const AppPage({super.key, required this.child});
+/// Safe area plus a readable width on a Mac window.
+class Frame extends StatelessWidget {
+  const Frame({super.key, required this.child});
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: Padding(padding: const EdgeInsets.all(20), child: child),
-        ),
+  Widget build(BuildContext context) => SafeArea(
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Padding(padding: const EdgeInsets.all(20), child: child),
       ),
-    ),
-  );
-}
-
-class BigButton extends StatelessWidget {
-  const BigButton({
-    super.key,
-    required this.label,
-    this.sub,
-    required this.onTap,
-    this.autofocus = false,
-  });
-  final String label;
-  final String? sub;
-  final VoidCallback? onTap;
-  final bool autofocus;
-
-  @override
-  Widget build(BuildContext context) => FilledButton(
-    autofocus: autofocus,
-    onPressed: onTap,
-    style: FilledButton.styleFrom(
-      backgroundColor: Pal.gold,
-      foregroundColor: Pal.bg,
-      padding: EdgeInsets.symmetric(vertical: sub == null ? 20 : 24),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-        ),
-        if (sub != null)
-          Text(
-            sub!,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
-          ),
-      ],
     ),
   );
 }
@@ -108,5 +73,86 @@ class FillOrScroll extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomScrollView(
     slivers: [SliverFillRemaining(hasScrollBody: false, child: child)],
+  );
+}
+
+/// A flat poster block that sinks a little when pressed.
+class Block extends StatefulWidget {
+  const Block({
+    super.key,
+    required this.onTap,
+    required this.child,
+    this.color = Pal.paper,
+    this.padding = const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
+    this.autofocus = false,
+    this.shape = const RoundedRectangleBorder(),
+  });
+  final VoidCallback? onTap;
+  final Widget child;
+  final Color color;
+  final EdgeInsets padding;
+  final bool autofocus;
+  final OutlinedBorder shape;
+
+  @override
+  State<Block> createState() => _BlockState();
+}
+
+class _BlockState extends State<Block> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) => AnimatedScale(
+    scale: _down ? .95 : 1,
+    duration: const Duration(milliseconds: 90),
+    child: Semantics(
+      button: true,
+      child: Material(
+        color: widget.color,
+        shape: widget.shape,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          autofocus: widget.autofocus,
+          onTap: widget.onTap,
+          onHighlightChanged: (v) => setState(() => _down = v),
+          child: Padding(
+            padding: widget.padding,
+            child: Center(heightFactor: 1, child: widget.child),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class BigButton extends StatelessWidget {
+  const BigButton({
+    super.key,
+    required this.label,
+    this.sub,
+    required this.onTap,
+    this.autofocus = false,
+    this.color = Pal.yellow,
+    this.on = Pal.ink,
+  });
+  final String label;
+  final String? sub;
+  final VoidCallback onTap;
+  final bool autofocus;
+  final Color color;
+  final Color on;
+
+  @override
+  Widget build(BuildContext context) => Block(
+    onTap: onTap,
+    color: color,
+    autofocus: autofocus,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: jost(26, 800, color: on, height: 1.1)),
+        if (sub != null) Text(sub!, style: jost(15, 500, color: on)),
+      ],
+    ),
   );
 }

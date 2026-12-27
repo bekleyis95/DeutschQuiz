@@ -16,6 +16,21 @@ class _Fixed extends Engine {
   List<Question> buildRound() => items.map(ask).toList();
 }
 
+class _WithMatch extends Engine {
+  @override
+  List<Question> buildRound() {
+    final four = [
+      for (final w in ['Hund', 'Katze', 'Haus', 'Tisch'])
+        allItems.firstWhere((i) => i.id == 'w:$w'),
+    ];
+    for (final i in four) {
+      cards[i.id] = Card(box: 1, due: DateTime(2026));
+    }
+    final meanings = [for (final i in four.reversed) i.english];
+    return [Question(four.first, Format.match, meanings, pairs: four)];
+  }
+}
+
 void main() {
   Future<Store> open(WidgetTester t) async {
     t.view.physicalSize = const Size(375, 667); // iPhone SE
@@ -33,6 +48,9 @@ void main() {
     await t.tap(find.text('Find my level'));
     await t.pumpAndSettle();
     for (var n = 0; n < 8; n++) {
+      // The test font is far wider than Jost, so this may need a scroll.
+      await t.ensureVisible(find.text("Don't know"));
+      await t.pumpAndSettle();
       await t.tap(find.text("Don't know"));
       await t.pumpAndSettle();
       await t.tap(find.text('Weiter'));
@@ -63,7 +81,9 @@ void main() {
     expect(Store(prefs).engine.rounds, 1);
     await t.tap(find.text('Done for now'));
     await t.pumpAndSettle();
-    await t.scrollUntilVisible(find.text('Copy progress report'), 100);
+    await t.tap(find.text('My progress'));
+    await t.pumpAndSettle();
+    expect(find.text('Copy progress report'), findsOneWidget);
   });
 
   testWidgets('typing and word order fit a small phone', (t) async {
@@ -101,5 +121,58 @@ void main() {
     await t.tap(find.byTooltip('Leave'));
     await t.pumpAndSettle();
     expect(e.roundLength, 5);
+  });
+
+  testWidgets('every kind of task renders and can be answered', (t) async {
+    t.view.physicalSize = const Size(320, 568);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final byId = {for (final i in allItems) i.id: i};
+    final e = _Fixed([
+      byId['a:Hund']!,
+      byId['c:Schlüssel']!,
+      byId['p:Hund']!,
+      byId['t:gehen']!,
+    ])..place(1);
+    await t.pumpWidget(
+      BlitzApp(store: Store(await SharedPreferences.getInstance(), engine: e)),
+    );
+    await t.tap(find.text('Los!'));
+    await t.pumpAndSettle();
+    for (final a in ['der', 'Schlüssel', 'Hunde', 'ist gegangen']) {
+      await t.tap(find.text(a));
+      await t.pump(const Duration(seconds: 1));
+      await t.pumpAndSettle();
+    }
+    expect(find.text('Perfekt!'), findsOneWidget);
+  });
+
+  testWidgets('pairing game: a mix-up sends the word back', (t) async {
+    final e = _WithMatch()..place(1);
+    SharedPreferences.setMockInitialValues({});
+    await t.pumpWidget(
+      BlitzApp(store: Store(await SharedPreferences.getInstance(), engine: e)),
+    );
+    await t.tap(find.text('Los!'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Hund'));
+    await t.tap(find.text('cat'));
+    await t.pump();
+    for (final (g, n) in [
+      ('Hund', 'dog'),
+      ('Katze', 'cat'),
+      ('Haus', 'house'),
+      ('Tisch', 'table'),
+    ]) {
+      await t.tap(find.text(g));
+      await t.tap(find.text(n));
+      await t.pump();
+    }
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    expect(find.text('Noch eine!'), findsOneWidget);
+    expect(e.cards['w:Hund']!.box, 0);
+    expect(e.cards['w:Katze']!.box, 1);
   });
 }

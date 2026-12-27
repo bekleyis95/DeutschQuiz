@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,8 @@ import 'content.dart';
 import 'engine.dart';
 import 'home.dart';
 import 'main.dart';
+import 'match.dart';
+import 'shapes.dart';
 import 'style.dart';
 
 class RoundScreen extends StatefulWidget {
@@ -38,6 +41,10 @@ class _RoundScreenState extends State<RoundScreen>
   int _right = 0;
   int _firstTries = 0;
   bool _done = false;
+
+  /// Right answers so far; each one fires a burst.
+  int _hits = 0;
+  GlobalKey<MatchBoardState> _board = GlobalKey();
 
   /// What was answered; null while the question is open.
   String? _given;
@@ -91,6 +98,7 @@ class _RoundScreenState extends State<RoundScreen>
   void _open() {
     _given = null;
     _tiles.clear();
+    _board = GlobalKey();
     _text.clear();
     final slow = _q.format == Format.type || _q.format == Format.order;
     _pace
@@ -125,10 +133,23 @@ class _RoundScreenState extends State<RoundScreen>
     setState(() {
       _given = given;
       _ok = ok;
+      if (ok) _hits++;
     });
     if (q.format == Format.type) _keys.requestFocus();
     // Right: keep the pace up. Wrong: wait, so there is time to read why.
     if (ok) _advance = Timer(const Duration(milliseconds: 750), _next);
+  }
+
+  void _matched(Set<String> missed) {
+    _points += _e.finishMatch(_q, missed);
+    widget.store.save();
+    HapticFeedback.lightImpact();
+    setState(() {
+      _given = '';
+      _ok = true;
+      _hits++;
+    });
+    _advance = Timer(const Duration(milliseconds: 750), _next);
   }
 
   void _next() {
@@ -193,21 +214,49 @@ class _RoundScreenState extends State<RoundScreen>
     if (n == null || n < 1 || n > _q.options.length) {
       return KeyEventResult.ignored;
     }
-    _q.format == Format.order ? _tapTile(n - 1) : _answer(_q.options[n - 1]);
+    switch (_q.format) {
+      case Format.order:
+        _tapTile(n - 1);
+      case Format.match:
+        _board.currentState?.press(n - 1);
+      default:
+        _answer(_q.options[n - 1]);
+    }
     return KeyEventResult.handled;
   }
 
   @override
-  Widget build(BuildContext context) => Focus(
-    focusNode: _keys,
-    autofocus: true,
-    onKeyEvent: _onKey,
-    child: AppPage(child: _done ? FillOrScroll(child: _result()) : _question()),
-  );
+  Widget build(BuildContext context) {
+    final (bg, _) = _done ? (Pal.ink, Pal.paper) : worldOf(_q.format);
+    return Focus(
+      focusNode: _keys,
+      autofocus: true,
+      onKeyEvent: _onKey,
+      child: Scaffold(
+        body: Backdrop(
+          color: bg,
+          seed: _i,
+          child: Stack(
+            children: [
+              Frame(
+                child: _done ? FillOrScroll(child: _result()) : _question(),
+              ),
+              Positioned.fill(
+                child: _done
+                    ? const Burst(key: ValueKey('end'), trigger: 1, big: true)
+                    : Burst(key: const ValueKey('hit'), trigger: _hits),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   // ---- Question --------------------------------------------------------
 
   Widget _question() {
+    final (_, on) = worldOf(_q.format);
     final total = widget.placement ? _placementCount : _queue.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -217,28 +266,35 @@ class _RoundScreenState extends State<RoundScreen>
             IconButton(
               tooltip: 'Leave',
               onPressed: _leave,
+              color: on,
               icon: const Icon(Icons.close),
             ),
             const SizedBox(width: 8),
             for (var n = 0; n < total; n++)
               Expanded(
-                child: Container(
-                  height: 8,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  height: n == _i ? 14 : 8,
                   margin: const EdgeInsets.symmetric(horizontal: 2),
-                  decoration: BoxDecoration(
-                    color: n < _i || (n == _i && _given != null)
-                        ? Pal.gold
-                        : Pal.line,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
+                  color: n < _i || (n == _i && _given != null)
+                      ? on
+                      : on.withValues(alpha: .28),
                 ),
               ),
             SizedBox(
-              width: 52,
-              child: Text(
-                _combo >= 2 ? '×$_combo' : '',
-                textAlign: TextAlign.right,
-                style: Txt.title.copyWith(color: Pal.gold),
+              width: 60,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                transitionBuilder: (c, a) => ScaleTransition(
+                  scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+                  child: c,
+                ),
+                child: Text(
+                  _combo >= 2 ? '×$_combo' : '',
+                  key: ValueKey(_combo),
+                  textAlign: TextAlign.right,
+                  style: jost(28, 900, color: on, height: 1),
+                ),
               ),
             ),
           ],
@@ -251,35 +307,32 @@ class _RoundScreenState extends State<RoundScreen>
                 Expanded(
                   child: Center(
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 180),
-                      child: Column(
+                      duration: const Duration(milliseconds: 260),
+                      transitionBuilder: (c, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(
+                          position:
+                              Tween(
+                                begin: const Offset(.25, 0),
+                                end: Offset.zero,
+                              ).animate(
+                                CurvedAnimation(
+                                  parent: a,
+                                  curve: Curves.easeOutCubic,
+                                ),
+                              ),
+                          child: c,
+                        ),
+                      ),
+                      child: Padding(
                         key: ValueKey(_i),
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            _q.retry ? 'Once more' : _instruction(),
-                            style: Txt.body,
-                          ),
-                          const SizedBox(height: 12),
-                          _prompt(),
-                          const SizedBox(height: 12),
-                          SizedBox(
-                            height: 30,
-                            child: Text(
-                              _q.format == Format.gap ||
-                                      _q.format == Format.article
-                                  ? _q.item.english
-                                  : '',
-                              textAlign: TextAlign.center,
-                              style: Txt.body,
-                            ),
-                          ),
-                        ],
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: _shake(_promptBlock(on)),
                       ),
                     ),
                   ),
                 ),
-                if (_given != null && !_ok) _correction() else _input(),
+                if (_given != null && !_ok) _correction() else _input(on),
               ],
             ),
           ),
@@ -288,68 +341,141 @@ class _RoundScreenState extends State<RoundScreen>
     );
   }
 
+  /// A short head-shake on a wrong answer.
+  Widget _shake(Widget child) {
+    final wrong = _given != null && !_ok && _q.format != Format.match;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: wrong ? 1 : 0),
+      duration: Duration(
+        milliseconds: wrong && !MediaQuery.disableAnimationsOf(context)
+            ? 400
+            : 0,
+      ),
+      builder: (_, t, c) => Transform.translate(
+        offset: Offset(sin(t * pi * 6) * 12 * (1 - t), 0),
+        child: c,
+      ),
+      child: child,
+    );
+  }
+
   String _instruction() => switch (_q.format) {
     Format.toEnglish => 'What does it mean?',
     Format.toGerman => 'In German?',
     Format.type => 'Type it in German',
     Format.article => 'Which article?',
-    Format.gap => 'Fill the gap',
+    Format.gap || Format.cloze => 'Fill the gap',
+    Format.plural => 'One … two?',
+    Format.past => 'Er … Which past is right?',
+    Format.match => 'Finale: find the pairs',
     Format.order =>
       'Put it in order, starting with '
           '“${_q.item.german.split(' ').first}”',
   };
 
-  Widget _prompt() {
+  Widget _promptBlock(Color on) {
     final i = _q.item;
+    final open = _given == null;
     final text = switch (_q.format) {
       Format.toEnglish => i.full,
       Format.toGerman || Format.type || Format.order => i.english,
-      Format.article => _given == null ? i.german : i.full,
-      Format.gap =>
-        _given == null
-            ? i.german
-            : i.german.replaceFirst('___', i.options.first),
+      Format.article => open ? i.german : i.full,
+      Format.plural => i.full,
+      Format.past => i.german,
+      Format.match => '',
+      Format.gap || Format.cloze =>
+        open ? i.german : i.german.replaceFirst('___', i.options.first),
     };
-    return Text(text, textAlign: TextAlign.center, style: Txt.prompt);
+    final sub = switch (_q.format) {
+      Format.gap ||
+      Format.cloze ||
+      Format.article ||
+      Format.plural ||
+      Format.past => i.english,
+      _ => '',
+    };
+    // Showing the gender mark would give the article question away.
+    final mark =
+        i.article.isNotEmpty &&
+        (_q.format == Format.toEnglish ||
+            _q.format == Format.plural ||
+            (_q.format == Format.article && !open));
+    final long = text.length > 16;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          _q.retry ? 'Once more: ${_instruction()}' : _instruction(),
+          textAlign: TextAlign.center,
+          style: jost(18, 600, color: on),
+        ),
+        if (mark) ...[
+          const SizedBox(height: 14),
+          Mark(
+            genderMark(i.article).$1,
+            // Yellow on yellow would vanish.
+            i.article == 'das' && _q.format == Format.toEnglish
+                ? Pal.ink
+                : genderMark(i.article).$2,
+            size: 34,
+          ),
+        ],
+        if (text.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          if (long)
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: jost(36, 800, color: on, height: 1.15),
+            )
+          else
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(text, style: jost(60, 900, color: on, height: 1.05)),
+            ),
+        ],
+        if (sub.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            sub,
+            textAlign: TextAlign.center,
+            style: jost(19, 500, color: on),
+          ),
+        ],
+      ],
+    );
   }
 
-  Widget _input() => Column(
+  Widget _input(Color on) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      // A nudge, not a deadline: running out only loses the speed bonus.
-      AnimatedBuilder(
-        animation: _pace,
-        builder: (_, _) => ExcludeSemantics(
-          child: LinearProgressIndicator(
-            value: 1 - _pace.value,
-            minHeight: 4,
-            color: Pal.dim,
-            backgroundColor: Colors.transparent,
+      if (_q.format != Format.match)
+        // A nudge, not a deadline: running out only loses the speed bonus.
+        AnimatedBuilder(
+          animation: _pace,
+          builder: (_, _) => ExcludeSemantics(
+            child: LinearProgressIndicator(
+              value: 1 - _pace.value,
+              minHeight: 6,
+              borderRadius: BorderRadius.zero,
+              color: on,
+              backgroundColor: Colors.transparent,
+            ),
           ),
         ),
-      ),
       const SizedBox(height: 14),
       switch (_q.format) {
         Format.type => _typing(),
-        Format.order => _ordering(),
-        Format.article => Row(
-          children: [
-            for (final (n, o) in _q.options.indexed)
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(left: n == 0 ? 0 : 10),
-                  child: _choice(n, o, color: Pal.article(o)),
-                ),
-              ),
-          ],
-        ),
+        Format.order => _ordering(on),
+        Format.article => _articles(),
+        Format.match => MatchBoard(key: _board, question: _q, onDone: _matched),
         _ => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final (n, o) in _q.options.indexed)
+            for (final o in _q.options)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: _choice(n, o),
+                child: _choice(o),
               ),
           ],
         ),
@@ -357,29 +483,76 @@ class _RoundScreenState extends State<RoundScreen>
       if (widget.placement && _given == null)
         TextButton(
           onPressed: () => _answer(''),
-          child: const Text("Don't know"),
+          child: Text("Don't know", style: jost(17, 600, color: on)),
         ),
     ],
   );
 
-  Widget _choice(int n, String label, {Color? color}) {
+  Widget _choice(String label) {
     final hit = _given == label;
-    return OutlinedButton(
-      onPressed: () => _answer(label),
-      style: OutlinedButton.styleFrom(
-        backgroundColor: hit ? Pal.green : Pal.card,
-        foregroundColor: hit ? Pal.bg : color ?? Pal.text,
-        side: BorderSide(color: hit ? Pal.green : Pal.line, width: 1.5),
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+    return Block(
+      onTap: () => _answer(label),
+      color: hit ? Pal.green : Pal.paper,
+      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (hit) ...[
+            const Icon(Icons.check, color: Pal.paper),
+            const SizedBox(width: 8),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: jost(22, 700, color: hit ? Pal.paper : Pal.ink),
+            ),
+          ),
+        ],
       ),
     );
   }
+
+  /// Blue square, red circle, yellow triangle.
+  Widget _articles() => Row(
+    children: [
+      for (final (n, a) in _q.options.indexed) ...[
+        if (n > 0) const SizedBox(width: 12),
+        Expanded(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: AnimatedOpacity(
+              duration: const Duration(milliseconds: 150),
+              opacity: _given == null || _given == a ? 1 : .2,
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _answer(a),
+                  child: CustomPaint(
+                    painter: _ArticlePainter(a),
+                    child: Align(
+                      alignment: a == 'das'
+                          ? const Alignment(0, .62)
+                          : Alignment.center,
+                      child: Text(
+                        a,
+                        style: jost(
+                          28,
+                          800,
+                          color: a == 'das' ? Pal.ink : Pal.paper,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ],
+  );
 
   Widget _typing() {
     final w = _q.item.german.replaceFirst('sich ', '');
@@ -389,6 +562,7 @@ class _RoundScreenState extends State<RoundScreen>
       autocorrect: false,
       enableSuggestions: false,
       readOnly: _given != null,
+      cursorColor: Pal.ink,
       textInputAction: TextInputAction.done,
       onSubmitted: (s) {
         if (s.trim().isEmpty) {
@@ -397,19 +571,22 @@ class _RoundScreenState extends State<RoundScreen>
           _answer(s);
         }
       },
-      style: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.w700,
-        color: _given == null ? Pal.text : Pal.green,
-      ),
+      style: jost(28, 800, color: _given == null ? Pal.ink : Pal.green),
       decoration: InputDecoration(
         hintText: '${w[0]}…',
+        hintStyle: jost(28, 800, color: const Color(0xFF8A877E)),
         helperText: 'ae, oe, ue and ss work too',
+        helperStyle: jost(15, 500, color: Pal.ink),
         filled: true,
-        fillColor: Pal.card,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+        fillColor: Pal.paper,
+        contentPadding: const EdgeInsets.all(18),
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.zero,
+          borderSide: BorderSide.none,
+        ),
         suffixIcon: IconButton(
           tooltip: 'Check',
+          color: Pal.ink,
           icon: const Icon(Icons.arrow_forward),
           onPressed: () {
             if (_text.text.trim().isNotEmpty) _answer(_text.text);
@@ -419,51 +596,46 @@ class _RoundScreenState extends State<RoundScreen>
     );
   }
 
-  Widget _ordering() {
-    Widget chip(int t, {required bool placed}) => ActionChip(
-      onPressed: () => _tapTile(t),
-      backgroundColor: _given != null
+  Widget _ordering(Color on) {
+    Widget chip(int t, {required bool placed}) => Block(
+      key: ValueKey(t),
+      onTap: () => _tapTile(t),
+      color: _given != null
           ? Pal.green
           : placed
-          ? Pal.gold
-          : Pal.card,
-      side: const BorderSide(color: Pal.line),
-      padding: const EdgeInsets.all(10),
-      label: Text(
+          ? Pal.yellow
+          : Pal.paper,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Text(
         _q.options[t],
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          color: placed ? Pal.bg : Pal.text,
-        ),
+        style: jost(20, 700, color: _given != null ? Pal.paper : Pal.ink),
       ),
     );
+    // Center inside Block would stretch, so give each its natural width.
+    Widget fit(Widget w) => IntrinsicWidth(child: w);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          constraints: const BoxConstraints(minHeight: 120),
+          constraints: const BoxConstraints(minHeight: 122),
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            border: Border.all(color: Pal.line, width: 1.5),
-            borderRadius: BorderRadius.circular(16),
-          ),
+          decoration: BoxDecoration(border: Border.all(color: on, width: 3)),
           child: Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final t in _tiles) chip(t, placed: true)],
+            children: [for (final t in _tiles) fit(chip(t, placed: true))],
           ),
         ),
         const SizedBox(height: 14),
         ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 120),
+          constraints: const BoxConstraints(minHeight: 122),
           child: Wrap(
             spacing: 8,
             runSpacing: 8,
             alignment: WrapAlignment.center,
             children: [
               for (var t = 0; t < _q.options.length; t++)
-                if (!_tiles.contains(t)) chip(t, placed: false),
+                if (!_tiles.contains(t)) fit(chip(t, placed: false)),
             ],
           ),
         ),
@@ -473,43 +645,46 @@ class _RoundScreenState extends State<RoundScreen>
 
   Widget _correction() {
     final i = _q.item;
-    final meaning = i.skill == Skill.vocab ? '${i.full} = ${i.english}' : i.why;
+    final word =
+        _q.format == Format.toEnglish ||
+        _q.format == Format.toGerman ||
+        _q.format == Format.type;
+    final note = word ? '${i.full} = ${i.english}' : i.why;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: Pal.card,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Pal.red, width: 1.5),
-          ),
+          color: Pal.ink,
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (_given!.isNotEmpty)
-                Text(
-                  _given!,
-                  style: Txt.body.copyWith(
-                    decoration: TextDecoration.lineThrough,
-                  ),
+                Row(
+                  children: [
+                    const Icon(Icons.close, color: Pal.dim, size: 20),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        _given!,
+                        style: jost(18, 500, color: Pal.dim).copyWith(
+                          decoration: TextDecoration.lineThrough,
+                          decorationColor: Pal.dim,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              Text(
-                _q.answer,
-                style: Txt.title.copyWith(
-                  fontSize: 24,
-                  color: Pal.article(_q.answer) ?? Pal.green,
-                ),
-              ),
-              if (meaning.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Text(meaning, style: Txt.body.copyWith(color: Pal.text)),
+              Text(_q.answer, style: jost(32, 800, color: Pal.yellow)),
+              if (note.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(note, style: jost(18, 500, color: Pal.paper)),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        BigButton(label: 'Weiter', onTap: _next),
+        const SizedBox(height: 12),
+        BigButton(label: 'Weiter', color: Pal.paper, onTap: _next),
       ],
     );
   }
@@ -530,24 +705,28 @@ class _RoundScreenState extends State<RoundScreen>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Text(
-          perfect
-              ? 'Perfekt!'
-              : _right * 2 >= _firstTries
-              ? 'Gut gemacht!'
-              : 'Geschafft!',
-          style: Txt.hero,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            perfect
+                ? 'Perfekt!'
+                : _right * 2 >= _firstTries
+                ? 'Stark!'
+                : 'Geschafft!',
+            style: jost(84, 900, color: Pal.yellow, height: 1),
+          ),
         ),
         const SizedBox(height: 12),
         Text(
           '$_right of $_firstTries right, +$_points XP',
-          style: Txt.title.copyWith(color: Pal.gold),
+          style: jost(24, 700, color: Pal.paper),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 18),
         for (final c in changes)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text(c, style: Txt.body),
+            child: Text(c, style: jost(18, 500, color: Pal.dim)),
           ),
         const Spacer(),
         BigButton(
@@ -557,8 +736,30 @@ class _RoundScreenState extends State<RoundScreen>
           onTap: () => setState(_start),
         ),
         const SizedBox(height: 8),
-        TextButton(onPressed: _leave, child: const Text('Done for now')),
+        TextButton(
+          onPressed: _leave,
+          child: Text('Done for now', style: jost(17, 600, color: Pal.paper)),
+        ),
       ],
     );
   }
+}
+
+class _ArticlePainter extends CustomPainter {
+  _ArticlePainter(this.article);
+  final String article;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (shape, color) = genderMark(article);
+    drawShape(
+      canvas,
+      shape,
+      size.center(Offset.zero),
+      size.shortestSide / 2,
+      color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ArticlePainter old) => old.article != article;
 }

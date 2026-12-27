@@ -16,7 +16,7 @@ void main() {
   group('content', () {
     test('ids and meanings are unique', () {
       expect(allItems.map((i) => i.id).toSet().length, allItems.length);
-      final words = allItems.where((i) => i.skill == Skill.vocab);
+      final words = allItems.where((i) => i.id.startsWith('w:'));
       expect(words.map((i) => i.english).toSet().length, words.length);
     });
     test('every item is well formed', () {
@@ -26,8 +26,11 @@ void main() {
           expect(['der', 'die', 'das'], contains(i.article), reason: i.id);
         }
         if (i.skill == Skill.grammar) {
-          expect('___'.allMatches(i.german).length, 1, reason: i.id);
-          expect(i.options.toSet().length, 3, reason: i.id);
+          if (i.needs == null) {
+            expect('___'.allMatches(i.german).length, 1, reason: i.id);
+          }
+          expect(i.options.toSet().length, i.options.length, reason: i.id);
+          expect(i.options.length, greaterThanOrEqualTo(3), reason: i.id);
         }
       }
     });
@@ -81,6 +84,31 @@ void main() {
     expect(e.ask(i).format, Format.toEnglish);
   });
 
+  test('sentences, plurals and past wait for the word itself', () {
+    final e = make();
+    for (var n = 0; n < 60; n++) {
+      for (final q in e.buildRound()) {
+        if (q.format == Format.match) continue;
+        final needs = q.item.needs;
+        if (needs != null) expect(e.cards[needs], isNotNull);
+        e.answer(q, true);
+      }
+      e.finishRound();
+      now = now.add(const Duration(hours: 12));
+    }
+    final kinds = e.cards.keys.map((k) => k[0]).toSet();
+    expect(kinds, containsAll(['w', 'a', 'g', 'c', 'p', 't', 'o']));
+  });
+
+  test('wrong plurals and participles look believable', () {
+    expect(wrongPlurals('Hund', 'Hunde'), isNot(contains('Hunde')));
+    expect(wrongPlurals('Haus', 'Häuser'), contains('Häuse'));
+    expect(weakParticiple('gehen'), 'gegeht');
+    expect(weakParticiple('verlieren'), 'verliert');
+    expect(weakParticiple('gewinnen'), 'gewinnt');
+    expect(weakParticiple('anrufen'), 'angeruft');
+  });
+
   test('a miss returns in the next session, a hit waits', () {
     final e = make();
     e.answer(e.ask(word('Hund')), false);
@@ -94,8 +122,10 @@ void main() {
   test('rounds are the right size, with no repeated base', () {
     final e = make();
     for (var n = 0; n < 200; n++) {
-      final r = e.buildRound();
+      final all = e.buildRound();
+      final r = all.where((q) => q.format != Format.match).toList();
       expect(r.length, e.roundLength);
+      expect(all.length - r.length, lessThanOrEqualTo(1));
       expect(r.map((q) => q.item.base).toSet().length, r.length);
       for (final q in r) {
         e.answer(q, n.isEven);

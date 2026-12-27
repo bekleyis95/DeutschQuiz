@@ -1,15 +1,27 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'engine.dart';
 import 'home.dart';
 import 'round.dart';
+import 'shapes.dart';
 import 'style.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Language data (Wiktionary, Tatoeba)',
+    ], await rootBundle.loadString('DATA_LICENSE.md'));
+    yield LicenseEntryWithLineBreaks([
+      'Jost font',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
   final store = Store(await SharedPreferences.getInstance());
   runApp(BlitzApp(store: store));
 }
@@ -61,32 +73,63 @@ class WelcomeScreen extends StatelessWidget {
   final Store store;
 
   @override
-  Widget build(BuildContext context) => AppPage(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Spacer(),
-        const Text('Deutsch,\none minute\nat a time.', style: Txt.hero),
-        const SizedBox(height: 16),
-        const Text('Eight quick questions find your level.', style: Txt.body),
-        const Spacer(),
-        BigButton(
-          label: 'Find my level',
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => RoundScreen.placement(store: store),
-            ),
+  Widget build(BuildContext context) => Scaffold(
+    body: Backdrop(
+      color: Pal.red,
+      seed: 4,
+      child: Frame(
+        child: FillOrScroll(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              Row(
+                children: [
+                  for (final a in const ['der', 'die', 'das'])
+                    Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: Mark(
+                        genderMark(a).$1,
+                        a == 'die' ? Pal.paper : genderMark(a).$2,
+                        size: 54,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Text(
+                'Deutsch,\none minute\nat a time.',
+                style: jost(52, 900, color: Pal.paper, height: 1),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Eight quick questions find your level.',
+                style: jost(19, 500, color: Pal.paper),
+              ),
+              const Spacer(),
+              BigButton(
+                label: 'Find my level',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => RoundScreen.placement(store: store),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () {
+                  store.engine.place(1);
+                  store.save();
+                },
+                child: Text(
+                  "I'm brand new",
+                  style: jost(17, 600, color: Pal.paper),
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: () {
-            store.engine.place(1);
-            store.save();
-          },
-          child: const Text("I'm brand new"),
-        ),
-      ],
+      ),
     ),
   );
 }
