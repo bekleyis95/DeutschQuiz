@@ -29,9 +29,9 @@ void main() {
   }
 
   group('course', () {
-    test('28 complete units in order', () {
-      expect(course.length, 28);
-      expect(levels, ['A1.1', 'A1.2', 'A2.1', 'A2.2']);
+    test('44 complete units in order', () {
+      expect(course.length, 44);
+      expect(levels, ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2']);
       for (final (n, u) in course.indexed) {
         expect(u.n, n + 1);
         expect(u.cards.length, greaterThanOrEqualTo(2), reason: u.concept);
@@ -159,6 +159,16 @@ void main() {
     expect(units, containsAll([1, 5]));
   });
 
+  test('jumping ahead keeps the skipped units open', () {
+    final e = make()..jumpTo(course[28]);
+    expect(e.current, course[28]);
+    expect(e.stepOpen(course[14], UnitStep.checkpoint), isTrue);
+    play(e, e.plan(course[14], UnitStep.checkpoint));
+    expect(e.open, 29);
+    expect(e.after(course[14]), course[15]);
+    expect(e.after(course.last), course.last);
+  });
+
   test('passing a level test skips the level', () {
     final e = make();
     final out = play(e, e.levelTest('A1.1'), miss: 2);
@@ -172,7 +182,7 @@ void main() {
   test('the whole course can be played to the end', () {
     final e = make();
     var guard = 0;
-    while (e.badges.length < 4 && guard++ < 400) {
+    while (e.badges.length < 6 && guard++ < 600) {
       final u = course.firstWhere((u) => !e.isPassed(u));
       expect(e.isOpen(u), isTrue);
       play(e, e.plan(u, e.nextStep(u)));
@@ -229,11 +239,11 @@ void main() {
     }
 
     test('lands close to the truth', () {
-      for (final level in [0, 3, 8, 14, 20, 28]) {
+      for (final level in [0, 3, 8, 14, 20, 28, 36, 44]) {
         var off = 0.0, asked = 0;
         for (var s = 0; s < 200; s++) {
           final c = run(level, seed: s);
-          off += (c.start - min(level + 1, 28)).abs();
+          off += (c.start - min(level + 1, 44)).abs();
           asked += c.asked;
         }
         expect(off / 200, lessThan(2.5), reason: 'level $level');

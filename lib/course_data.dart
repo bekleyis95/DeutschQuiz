@@ -1,6 +1,6 @@
 /// The course, unit by unit. Order follows the Goethe-Institut's Deutsch
-/// Online A1 course and the University of Bolzano's A1/A2 syllabi. Lessons are
-/// written for this app and checked against Grimm Grammar (UT Austin, CC BY).
+/// Online A1 course and the University of Bolzano's A1 to B1 syllabi. Lessons are
+/// written for this app, with Grimm Grammar (UT Austin, CC BY) as reference.
 ///
 ///   # number|level|title|concept|you will be able to|Grimm Grammar page|sources
 ///   > lesson card title        (following plain lines are its text)
@@ -771,4 +771,458 @@ wegen (because of), trotz (despite), während (during). In speech you'll often h
 ! Anna's car|Annas Auto/das Auto von Anna
 ! the end of the week|das Ende der Woche
 w Vertrag,Miete,Umwelt,Verkehr,Erinnerung,Unterschied,Beispiel,Möglichkeit
+
+# 29|B1.1|Könntest du mir helfen?|polite requests and advice|ask politely and give advice|vsub_02|Bolzano B1.1a
+> Softer than können
+Take the past form and add an umlaut. That turns a demand into a polite question. sollte keeps its o.
+| now | past | polite / careful
+| ich kann | ich konnte | ich könnte
+| ich muss | ich musste | ich müsste
+| ich darf | ich durfte | ich dürfte
+| ich soll | ich sollte | ich sollte
+> würde + infinitive
+Use it for wishes and polite requests with every other verb.
+* _Könnten Sie_ das bitte wiederholen? = Could you repeat that, please?
+* _Würdest du_ das Fenster öffnen? = Would you open the window?
+> Giving advice
+* Du _solltest_ mehr schlafen. = You should sleep more.
+* An deiner Stelle _würde_ ich warten. = If I were you, I'd wait.
+? ___ Sie mir bitte helfen?|Könnten,Konnten,Gekonnt|Could you help me, please?|Polite request → könnten, with an umlaut
+? Du ___ zum Arzt gehen.|solltest,sölltest,sollst du|You should see a doctor.|Advice → solltest, never an umlaut
+? An deiner Stelle ___ ich das nicht machen.|würde,wurde,werde|If I were you, I wouldn't do that.|would → würde, with an umlaut
+? ___ du kurz warten?|Würdest,Wurdest,Wirst|Would you wait a moment?|Polite request → würdest
+? Wir ___ morgen ins Museum gehen.|könnten,konnten,gekonnt|We could go to the museum tomorrow.|A suggestion → könnten. konnten would be the past
+? ___ ich Sie etwas fragen?|Dürfte,Durfte,Dürfe|Might I ask you something?|Very polite → dürfte
+? Eigentlich ___ ich jetzt lernen.|müsste,musste,gemusst|I really ought to be studying now.|Should, but maybe won't → müsste
+? Ich würde gern nach Wien ___.|reisen,reise,gereist|I'd like to travel to Vienna.|würde + infinitive at the end
+~ Könnten Sie mir bitte das Salz geben|Could you pass me the salt, please?
+! You should sleep more|Du solltest mehr schlafen/Sie sollten mehr schlafen/Ihr solltet mehr schlafen
+! Could you help me?|Könntest du mir helfen/Könnten Sie mir helfen/Könntet ihr mir helfen
+w Vorschlag,empfehlen,bitten,stören,fragen,antworten,Gespräch,Regel
+
+# 30|B1.1|Wenn ich reich wäre|unreal conditions|dream about what could be|vsub_02|Bolzano B1.1a
+> Not real, just imagined
+haben and sein have their own forms. For other verbs, use würde + infinitive.
+| | sein | haben | others
+| ich / er | wäre | hätte | würde
+| du | wärst | hättest | würdest
+| wir / sie | wären | hätten | würden
+| ihr | wärt | hättet | würdet
+> Both halves change
+The wenn part still sends its verb to the end.
+* Wenn ich Zeit _hätte_, _würde_ ich kommen. = If I had time, I would come.
+* Wenn ich du _wäre_, _würde_ ich warten. = If I were you, I would wait.
+> Real or not?
+* Wenn ich Zeit _habe_, komme ich. = If I have time, I'll come. (possible)
+* Wenn ich Zeit _hätte_, … = If I had time, … (but I don't)
+? Wenn ich reich ___, würde ich weniger arbeiten.|wäre,war,bin|If I were rich, I'd work less.|Imagined → wäre
+? Wenn wir ein Auto ___, würden wir ans Meer fahren.|hätten,hatten,haben|If we had a car, we'd drive to the sea.|Imagined → hätten, with an umlaut
+? Wenn du hier wärst, ___ ich glücklich.|wäre,war,bin|If you were here, I'd be happy.|The main part is imagined too → wäre
+? Was ___ du mit einer Million Euro machen?|würdest,wirst,wurdest|What would you do with a million euros?|would → würdest
+? Ich ___ gern mehr Zeit.|hätte,hatte,habe|I'd like to have more time.|A wish → hätte gern
+? Wenn es nicht regnen ___, würden wir grillen.|würde,wurde,wird|If it weren't raining, we'd have a barbecue.|Imagined → würde
+? Wenn das Wetter morgen schön ___, gehen wir schwimmen.|ist,wäre,war|If the weather is nice tomorrow, we'll go swimming.|Really possible → normal present
+? Wenn ihr mehr üben würdet, ___ ihr besser.|wärt,wart,seid|If you all practised more, you'd be better.|Imagined, ihr → wärt
+~ Wenn ich Zeit hätte würde ich kommen|If I had time, I would come
+! If I had time|wenn ich Zeit hätte
+! I would be happy|Ich wäre glücklich/Ich würde glücklich sein
+w reich,arm,Schicksal,Freiheit,reisen,gewinnen,genießen,zufrieden
+
+# 31|B1.1|Ich versuche, zu lernen|infinitive with zu|talk about plans, tries and habits|vinf_01|Bolzano B1.1a
+> The second verb gets zu
+After most verbs, the second verb waits at the end with zu in front.
+* Ich versuche, mehr _zu schlafen_. = I'm trying to sleep more.
+* Es ist schön, dich _zu sehen_. = It's nice to see you.
+> What triggers it
+| trigger | example
+| versuchen, anfangen, aufhören | Ich fange an, zu kochen.
+| vergessen, vorhaben, hoffen | Ich habe vor, zu kommen.
+| Lust, Zeit, Angst haben | Hast du Lust, zu tanzen?
+| es ist schön, wichtig, schwer | Es ist wichtig, zu üben.
+> When there is no zu
+Modals and würde never take it. Neither do gehen, sehen, hören and lassen.
+* Ich _muss_ heute _arbeiten_. = I have to work today.
+* Wir _gehen_ morgen _schwimmen_. = We're going swimming tomorrow.
+> Separable verbs hide it
+* Ich vergesse immer, dich _anzurufen_. = I always forget to call you.
+? Hast du Lust, ins Kino ___?|zu gehen,gehen,gehst|Do you feel like going to the cinema?|Lust haben → zu + infinitive
+? Ich muss heute lange ___.|arbeiten,zu arbeiten,gearbeitet|I have to work late today.|After a modal there is no zu
+? Vergiss nicht, mich ___!|anzurufen,zu anrufen,anrufen zu|Don't forget to call me!|Separable: an + zu + rufen
+? Es ist wichtig, genug ___.|zu trinken,trinken,trinkt|It's important to drink enough.|es ist wichtig → zu + infinitive
+? Wir gehen am Samstag ___.|tanzen,zu tanzen,getanzt|We're going dancing on Saturday.|After gehen there is no zu
+? Er hat aufgehört ___.|zu rauchen,rauchen,geraucht|He has stopped smoking.|aufhören → zu + infinitive
+? Ich habe keine Zeit, das jetzt ___.|zu erklären,erklären,erzuklären|I have no time to explain that now.|erklären doesn't split, so zu stays in front
+? Sie hofft, bald eine Wohnung ___.|zu finden,finden,findet|She hopes to find a flat soon.|hoffen → zu + infinitive
+~ Ich versuche jeden Tag Deutsch zu lernen|I try to learn German every day
+! It is important to practise|Es ist wichtig, zu üben
+! I am trying to sleep|Ich versuche, zu schlafen
+w Gewohnheit,sich gewöhnen,vermeiden,verbessern,erreichen,Geduld,schwierig,stolz
+
+# 32|B1.1|Deshalb, darum, trotzdem|linking sentences|show causes and contrasts|con_06|Bolzano B1.1a, B1.2b
+> These count as position 1
+So the verb comes straight after them, then the subject.
+| 1 | 2 | rest
+| Deshalb | bleibe | ich zu Hause.
+| Trotzdem | gehe | ich raus.
+> Expected or surprising?
+| word | use it for
+| deshalb, darum, deswegen | the logical result
+| trotzdem | the opposite of what you'd expect
+* Es regnet. _Deshalb_ bleibe ich hier. = It's raining, so I'm staying here.
+* Es regnet. _Trotzdem_ gehe ich raus. = It's raining. I'm going out anyway.
+> weil gives the cause, deshalb the result
+* Ich schlafe, _weil_ ich müde bin. = I'm sleeping because I'm tired.
+* Ich bin müde, _deshalb_ schlafe ich. = I'm tired, so I'm sleeping.
+? Ich bin krank. ___ bleibe ich im Bett.|Deshalb,Trotzdem,Weil|I'm ill. That's why I'm staying in bed.|The logical result → deshalb
+? Es ist kalt. ___ trägt er keine Jacke.|Trotzdem,Deshalb,Darum|It's cold. He's not wearing a jacket anyway.|Unexpected → trotzdem
+? Der Zug war voll, deshalb ___ den Bus.|nehmen wir,wir nehmen,wir den nehmen|The train was full, so we're taking the bus.|deshalb is position 1, so the verb is next
+? Sie lernt viel, ___ sie die Prüfung bestehen will.|weil,deshalb,trotzdem|She studies a lot because she wants to pass the exam.|Verb at the end → weil
+? Er hatte wenig Zeit. Trotzdem ___ mir geholfen.|hat er,er hat,er|He had little time. He helped me anyway.|trotzdem is position 1, so the verb is next
+? Das Essen war schlecht, ___ gehen wir nie wieder hin.|darum,weil,trotzdem|The food was bad, so we're never going back.|The logical result, verb second → darum
+? Ich habe Angst vor Hunden. ___ habe ich eine Katze.|Deswegen,Trotzdem,Denn|I'm afraid of dogs. That's why I have a cat.|The logical result → deswegen
+? Ich war müde, ___ bin ich früh ins Bett gegangen.|deshalb,weil,denn|I was tired, so I went to bed early.|Followed directly by the verb → deshalb
+~ Deshalb lerne ich jeden Tag Deutsch|That is why I learn German every day
+! That is why I am tired|Deshalb bin ich müde/Darum bin ich müde/Deswegen bin ich müde
+! I am going anyway|Ich gehe trotzdem/Trotzdem gehe ich
+w trotzdem,Ursache,Auswirkung,Lösung,Streit,verzeihen,ablehnen,ehrlich
+
+# 33|B1.1|Obwohl es regnet|obwohl, während, bevor|connect events and contradictions|con_04|Bolzano B1.1a–B1.1b
+> Three more verb-kickers
+Like weil, they send the verb to the end.
+| word | English
+| obwohl | although
+| während | while
+| bevor | before
+| bis | until
+* _Obwohl_ es _regnet_, gehen wir raus. = Although it's raining, we're going out.
+* Ruf an, _bevor_ du _kommst_. = Call before you come.
+> obwohl or trotzdem?
+Same idea, different word order.
+* _Obwohl_ ich müde _bin_, lese ich. = Although I'm tired, I'm reading.
+* Ich bin müde. _Trotzdem lese_ ich. = I'm tired. I'm reading anyway.
+> vor or bevor?
+vor goes with a noun, bevor with a whole clause.
+* _vor_ dem Essen / _bevor_ wir essen = before the meal / before we eat
+? ___ er krank ist, geht er zur Arbeit.|Obwohl,Trotzdem,Weil|Although he's ill, he's going to work.|Contradiction, verb at the end → obwohl
+? Wasch dir die Hände, ___ du isst.|bevor,vor,während|Wash your hands before you eat.|Before a whole clause → bevor
+? ___ ich koche, höre ich Musik.|Während,Bevor,Obwohl|While I'm cooking, I listen to music.|At the same time → während
+? Warte hier, ___ ich zurückkomme.|bis,bevor,während|Wait here until I come back.|until → bis
+? Obwohl sie wenig Geld ___, reist sie viel.|hat,haben,hat sie|Although she has little money, she travels a lot.|sie → hat, at the end
+? ___ dem Schlafen lese ich.|Vor,Bevor,Während|Before going to sleep I read.|Before a noun → vor + dative
+? Es ist spät. ___ bleibe ich noch.|Trotzdem,Obwohl,Während|It's late. I'm staying a bit longer anyway.|The verb comes right after → trotzdem
+? Bevor wir gehen, ___ die Fenster.|schließe ich,ich schließe,schließen ich|Before we leave, I'll close the windows.|Clause first → then the verb right away
+~ Obwohl er müde ist arbeitet er|Although he is tired, he is working
+! before we eat|bevor wir essen
+! although it is raining|obwohl es regnet
+w pünktlich,spät,bald,endlich,inzwischen,feiern,Hochzeit,Überraschung
+
+# 34|B1.1|Gib es mir!|two objects|say who gives what to whom|pro_04|Bolzano B1.1b
+> Two nouns: person first
+The receiver (dative) stands before the thing (accusative).
+* Ich gebe _dem Mann_ _das Buch_. = I give the man the book.
+> One pronoun: pronoun first
+Short words want to be near the verb.
+* Ich gebe _es_ dem Mann. = I give it to the man.
+* Ich gebe _ihm_ das Buch. = I give him the book.
+> Two pronouns: thing first
+Now it flips: accusative, then dative.
+| objects | order | example
+| two nouns | person, thing | Ich gebe dem Mann das Buch.
+| one pronoun | pronoun first | Ich gebe es dem Mann.
+| two pronouns | thing, person | Ich gebe es ihm.
+? Ich zeige ___ mein Zimmer.|dir,dich,du|I'll show you my room.|The receiver → dative dir
+? Kannst du ___ geben?|es mir,mir es,es mich|Can you give it to me?|Two pronouns: thing first, then person
+? Er schenkt ___ Blumen.|seiner Frau,seine Frau,seinen Frau|He gives his wife flowers.|The receiver → dative seiner Frau
+? Den Schlüssel? Ich bringe ___ morgen.|ihn dir,dir ihn,dich ihm|The key? I'll bring it to you tomorrow.|der Schlüssel → ihn, before dir
+? Wir erklären ___ die Regel.|den Kindern,die Kinder,den Kinder|We explain the rule to the children.|Receiver in the dative plural → den Kindern
+? Sie hat ___ die Wahrheit gesagt.|uns,wir,unser|She told us the truth.|The receiver → uns
+? Die Fotos? Ich schicke ___.|sie euch,euch sie,ihr euch|The photos? I'll send them to you all.|Two pronouns: thing first
+? Er kauft ___ ein Eis.|dem Mädchen,das Mädchen,der Mädchen|He buys the girl an ice cream.|The receiver → das Mädchen becomes dem Mädchen
+~ Ich gebe dem Kind einen Apfel|I give the child an apple
+! I will give it to you|Ich gebe es dir/Ich gebe es Ihnen/Ich gebe es euch
+! He shows me the house|Er zeigt mir das Haus
+w Brief,Karte,Angebot,Rechnung,bezahlen,Geheimnis,Lüge,lügen
+
+# 35|B1.1|Alles, was ich brauche|relative clauses with was and wo|describe places, things and ideas|pro_05|Bolzano B1.1b
+> was after vague words
+After alles, etwas, nichts, das and vieles, use was instead of das.
+* _Alles, was_ er sagt, stimmt. = Everything he says is true.
+* Es gibt _nichts, was_ mir gefällt. = There's nothing I like.
+> was for a whole sentence
+* Er kommt nicht, _was_ ich schade finde. = He isn't coming, which I find a pity.
+> wo for places
+* Die Stadt, _wo_ ich wohne, ist klein. = The town where I live is small.
+* Die Stadt, _in der_ ich wohne, ist klein. = The town in which I live is small.
+> A clause in the middle
+The verb closes it, then the main sentence carries on.
+* Der Film, den ich gestern _gesehen habe_, war toll. = The film I saw yesterday was great.
+? Das ist alles, ___ ich weiß.|was,das,dass|That's everything I know.|After alles → was
+? Der Ort, ___ ich geboren bin, liegt am Meer.|wo,was,wer|The place where I was born is by the sea.|A place → wo
+? Sie hat gewonnen, ___ mich sehr freut.|was,das,die|She won, which makes me very happy.|It refers to the whole sentence → was
+? Das Haus, ___ dort steht, ist alt.|das,was,wo|The house standing there is old.|A real noun, das Haus → das
+? Es gibt etwas, ___ ich dir sagen muss.|was,dass,wo|There's something I have to tell you.|After etwas → was
+? Das Restaurant, ___ wir gegessen haben, war teuer.|in dem,in das,was|The restaurant we ate in was expensive.|wo? → in + dative: das becomes dem
+? Der Mann, den ich gestern ___, ist Arzt.|getroffen habe,habe getroffen,treffe ich|The man I met yesterday is a doctor.|The conjugated verb goes last
+? Ich habe nichts gefunden, ___ mir gefällt.|was,das,den|I found nothing that I like.|After nichts → was
+~ Das ist alles was ich brauche|That is all I need
+! the town where I live|die Stadt, wo ich wohne/die Stadt, in der ich wohne
+! everything I know|alles, was ich weiß
+w Strand,Meer,Fluss,Gegend,Umgebung,entdecken,Eindruck,fremd
+
+# 36|B1.1|Während des langen Winters|adjectives in the genitive|use während, wegen and trotz with adjectives|adj_01|Bolzano B1.1b, B1.2a
+> Good news: after an article it is always -en
+| | article | example
+| masculine | des / eines | des langen Winters
+| feminine | der / einer | einer guten Freundin
+| neuter | des / eines | des kleinen Kindes
+| plural | der / meiner | meiner alten Freunde
+> The usual triggers
+* _Während der_ langen Reise habe ich geschlafen. = During the long journey I slept.
+* _Wegen des_ schlechten Wetters bleiben wir hier. = Because of the bad weather we're staying here.
+* _Trotz der_ hohen Kosten kaufen wir es. = Despite the high costs we're buying it.
+> während has two lives
+With a noun it means during. With a clause it means while.
+* _während des Essens_ / _während wir essen_ = during the meal / while we eat
+? Während des ___ Winters bleiben wir zu Hause.|langen,lange,langes|During the long winter we stay at home.|Genitive after an article → -en
+? Wegen ___ schlechten Wetters fällt das Spiel aus.|des,dem,der|Because of the bad weather the game is cancelled.|das Wetter in the genitive → des
+? Das ist das Auto meiner ___ Schwester.|älteren,ältere,älterer|That's my older sister's car.|Genitive after an article → -en
+? Trotz ___ langen Reise ist sie wach.|der,des,die|Despite the long journey she's awake.|die Reise in the genitive → der
+? Der Preis eines ___ Autos ist hoch.|neuen,neues,neue|The price of a new car is high.|Genitive after an article → -en
+? Er ist der Sohn eines berühmten ___.|Mannes,Mann,Männer|He's the son of a famous man.|Masculine genitive adds -es
+? Während der ___ Woche war ich krank.|letzten,letzte,letzter|During the last week I was ill.|Genitive after an article → -en
+? ___ ich arbeite, höre ich Musik.|Während,Während des,Wegen|While I work, I listen to music.|With a clause, während means while
+~ Wegen des schlechten Wetters bleiben wir hier|Because of the bad weather we are staying here
+! because of the bad weather|wegen des schlechten Wetters
+! during the summer|während des Sommers/während dem Sommer
+w Vergangenheit,Hindernis,Mangel,leiden,Gesundheit,gefährlich,langweilig,verhindern
+
+# 37|B1.2|Nachdem ich gegessen hatte|past perfect|put past events in order|vpp_01|Bolzano B1.2a
+> One step further back
+Two things are past. The earlier one takes hatte or war + participle.
+| | Perfekt | Plusquamperfekt
+| with haben | ich habe gegessen | ich hatte gegessen
+| with sein | ich bin gegangen | ich war gegangen
+> nachdem needs it
+nachdem (after) sends the verb to the end. The tense steps back once.
+* _Nachdem_ ich _gegessen hatte_, ging ich schlafen. = After I had eaten, I went to sleep.
+* Als wir kamen, _war_ der Zug schon _abgefahren_. = When we came, the train had already left.
+> nach, nachdem, danach
+| word | goes with
+| nach | a noun: nach dem Essen
+| nachdem | a clause: nachdem ich gegessen hatte
+| danach | a new sentence: Danach schlief ich.
+? Nachdem ich gegessen ___, ging ich schlafen.|hatte,habe,war|After I had eaten, I went to sleep.|One step before the past → hatte
+? Der Zug ___ schon abgefahren, als wir kamen.|war,hatte,ist|The train had already left when we came.|abfahren takes sein → war
+? ___ er geduscht hatte, frühstückte er.|Nachdem,Nach,Danach|After he had showered, he had breakfast.|Before a clause → nachdem
+? ___ dem Essen gingen wir spazieren.|Nach,Nachdem,Danach|After the meal we went for a walk.|Before a noun → nach
+? Zuerst aßen wir. ___ tranken wir Kaffee.|Danach,Nachdem,Nach|First we ate. After that we drank coffee.|A new sentence, verb second → danach
+? Ich war müde, weil ich schlecht geschlafen ___.|hatte,war,habe|I was tired because I had slept badly.|Earlier than being tired → hatte
+? Sie ___ nie geflogen, bevor sie nach Rom reiste.|war,hatte,wurde|She had never flown before she travelled to Rome.|fliegen takes sein → war
+? Als ich ankam, hatten sie schon alles ___.|gegessen,essen,aßen|When I arrived, they had already eaten everything.|hatten + participle
+~ Nachdem er gegangen war weinte sie|After he had gone, she cried
+! I had forgotten it|Ich hatte es vergessen
+! after the meal|nach dem Essen
+w Ereignis,Zeuge,Verbrechen,verschwinden,fallen,brechen,schreien,Schatten
+
+# 38|B1.2|Entweder … oder|paired connectors|weigh up options|con_03|Bolzano B1.2a
+> Words that come in twos
+| pair | English
+| entweder … oder | either … or
+| weder … noch | neither … nor
+| sowohl … als auch | both … and
+| nicht nur …, sondern auch | not only … but also
+| zwar …, aber | it's true …, but
+* Ich trinke _weder_ Kaffee _noch_ Tee. = I drink neither coffee nor tea.
+* Sie spricht _sowohl_ Deutsch _als auch_ Türkisch. = She speaks both German and Turkish.
+> weder … noch is already negative
+Don't add nicht or kein.
+* Er hat _weder_ Zeit _noch_ Geld. = He has neither time nor money.
+> zwar … aber admits something first
+* Es ist _zwar_ teuer, _aber_ gut. = It is expensive, but good.
+? Wir fahren entweder heute ___ morgen.|oder,noch,und|We're leaving either today or tomorrow.|entweder … oder
+? Er hat weder angerufen ___ geschrieben.|noch,oder,und|He neither called nor wrote.|weder … noch
+? Sie kann sowohl singen ___ tanzen.|als auch,sondern auch,noch|She can both sing and dance.|sowohl … als auch
+? Das Hotel war nicht nur teuer, ___ laut.|sondern auch,als auch,aber noch|The hotel was not only expensive but also loud.|nicht nur … sondern auch
+? Die Wohnung ist ___ klein, aber schön.|zwar,weder,sowohl|The flat is small, admittedly, but lovely.|zwar … aber
+? Ich mag ___ Fisch noch Fleisch.|weder,entweder,sowohl|I like neither fish nor meat.|… noch → weder
+? ___ du kommst jetzt, oder ich gehe allein.|Entweder,Weder,Sowohl|Either you come now or I'm going alone.|… oder → entweder
+? Er ist nicht Arzt, ___ Lehrer.|sondern,aber,noch|He's not a doctor but a teacher.|Correcting a no → sondern
+~ Ich habe weder Zeit noch Geld|I have neither time nor money
+! either today or tomorrow|entweder heute oder morgen
+! neither coffee nor tea|weder Kaffee noch Tee
+w Entscheidung,Vorteil,Nachteil,vergleichen,wählen,zögern,überzeugen,Widerspruch
+
+# 39|B1.2|Je mehr, desto besser|je … desto and sodass|show how one thing leads to another|con_04|Bolzano B1.2a
+> The more, the better
+Both halves use the comparative. The je part sends its verb to the end. After desto + comparative comes the verb.
+| je part | desto part
+| Je mehr ich übe, | desto besser werde ich.
+| Je älter er wird, | desto ruhiger ist er.
+> sodass = with the result that
+* Es war laut, _sodass_ ich nicht schlafen _konnte_. = It was loud, so I couldn't sleep.
+* Es war _so_ laut, _dass_ ich nicht schlafen _konnte_. = It was so loud that I couldn't sleep.
+> sodass or damit?
+sodass = what happened. damit = what you want to happen.
+* Ich spreche laut, _damit_ du mich hörst. = I speak loudly so that you can hear me.
+? Je mehr ich lerne, ___ besser verstehe ich.|desto,als,so|The more I learn, the better I understand.|je … desto
+? Je ___ es wird, desto mehr Eis essen wir.|wärmer,warm,am wärmsten|The warmer it gets, the more ice cream we eat.|je + comparative
+? Je länger ich warte, desto ___.|müder werde ich,müder ich werde,ich werde müder|The longer I wait, the more tired I get.|desto + comparative, then the verb
+? Der Film war so langweilig, ___ ich eingeschlafen bin.|dass,damit,als|The film was so boring that I fell asleep.|so … dass
+? Er war krank, ___ er nicht kommen konnte.|sodass,damit,obwohl|He was ill, so he couldn't come.|A result → sodass
+? Ich schreibe es auf, ___ ich es nicht vergesse.|damit,sodass,dass|I'm writing it down so that I don't forget it.|A goal → damit
+? Je mehr du ___, desto weniger Zeit hast du.|arbeitest,arbeiten,arbeitest du|The more you work, the less time you have.|du → arbeitest, at the end
+? Je früher, desto ___.|besser,gut,am besten|The earlier the better.|desto + comparative
+~ Je mehr ich übe desto besser werde ich|The more I practise, the better I get
+! the more, the better|je mehr, desto besser/je mehr, umso besser
+! the longer, the better|je länger, desto besser/je länger, umso besser
+w Entwicklung,Fortschritt,Einfluss,beeinflussen,wachsen,steigen,Zusammenhang,Ehrgeiz
+
+# 40|B1.2|arbeitslos und humorvoll|building words|understand new words by their parts|mis_02|Bolzano B1.2a
+> Endings that make adjectives
+| ending | meaning | example
+| -los | without | arbeitslos
+| -frei | free of | zuckerfrei
+| -voll | full of | humorvoll
+| -reich | rich in | erfolgreich
+| -bar | can be done | essbar
+> Endings that make nouns
+All of these are die.
+| from | ending | noun
+| frei | -heit | die Freiheit
+| möglich | -keit | die Möglichkeit
+| wohnen | -ung | die Wohnung
+| der Freund | -schaft | die Freundschaft
+> un- turns it around
+* möglich → _un_möglich, bekannt → _un_bekannt = possible → impossible, known → unknown
+> The last part decides
+In long nouns, the last word gives the gender.
+* die Arbeit + _der_ Platz → _der_ Arbeitsplatz = work + place → workplace
+? Er hat keine Arbeit. Er ist ___.|arbeitslos,arbeitsvoll,arbeitsfrei|He has no job. He's unemployed.|Without → -los
+? Dieser Tee hat keinen Zucker. Er ist ___.|zuckerfrei,zuckervoll,zuckerbar|This tea has no sugar. It's sugar-free.|Free of something unwanted → -frei
+? Man kann das Wasser trinken. Es ist ___.|trinkbar,trinklos,trinkvoll|You can drink the water. It's drinkable.|It can be done → -bar
+? Sie hat viel Erfolg. Sie ist ___.|erfolgreich,erfolglos,erfolgbar|She has a lot of success. She's successful.|Rich in → -reich
+? ___ Möglichkeit ist interessant.|Diese,Dieser,Dieses|This possibility is interesting.|-keit is always die
+? Das ist nicht möglich. Es ist ___.|unmöglich,möglichlos,möglichfrei|That's not possible. It's impossible.|The opposite → un-
+? Mein Arbeitsplatz ist neu. ___ ist im Zentrum.|Er,Sie,Es|My workplace is new. It's in the centre.|The last part decides: der Platz → er
+? Gesund sein ist wichtig. ___ ist wichtig.|Die Gesundheit,Das Gesundheit,Die Gesundkeit|Being healthy is important. Health is important.|gesund → die Gesundheit
+~ Dieses alte Auto ist leider völlig wertlos|This old car is unfortunately completely worthless
+! That is impossible|Das ist unmöglich
+! My friend is unemployed|Mein Freund ist arbeitslos/Meine Freundin ist arbeitslos
+w Fähigkeit,Leidenschaft,Einsamkeit,Verantwortung,verantwortlich,großzügig,zuverlässig,neugierig
+
+# 41|B1.2|Das gekochte Ei|participles as adjectives|pack more into one phrase|adj_01|Bolzano B1.2b
+> Done to it: participle 2
+Take the past participle and add a normal adjective ending.
+* das _gekochte_ Ei = the boiled egg
+* ein _repariertes_ Auto = a repaired car
+> Doing it: participle 1
+Infinitive + d, plus the ending.
+* das _schlafende_ Kind = the sleeping child
+* ein _lachender_ Mann = a laughing man
+> Side by side
+| | built from | meaning
+| kochendes Wasser | kochen + d | boiling right now
+| gekochtes Wasser | gekocht | already boiled
+> The endings are the ones you know
+* Ich esse ein _gekochtes_ Ei. = I'm eating a boiled egg.
+* Ich sehe den _schlafenden_ Hund. = I see the sleeping dog.
+? Weck das ___ Kind nicht!|schlafende,geschlafene,schlafenes|Don't wake the sleeping child!|Doing it right now → infinitive + d
+? Wir essen ___ Eier.|gekochte,kochende,gekochten|We're eating boiled eggs.|Already done → gekocht + ending
+? Das ___ Auto steht draußen.|reparierte,reparierende,repariertes|The repaired car is outside.|Done to it → repariert + -e
+? Vorsicht, ___ Wasser!|kochendes,gekochtes,kochende|Careful, boiling water!|Boiling right now → kochend + -es
+? Ich suche meinen ___ Schlüssel.|verlorenen,verlierenden,verlorener|I'm looking for my lost key.|verloren + -en, masculine object
+? Der Zug mit den ___ Fenstern ist alt.|geschlossenen,schließenden,geschlossene|The train with the closed windows is old.|Dative → always -en
+? Ein ___ Hund beißt nicht.|bellender,gebellter,bellendes|A barking dog doesn't bite.|Doing it → bellend + -er
+? Die ___ Menschen feiern auf der Straße.|tanzenden,getanzten,tanzende|The dancing people are celebrating in the street.|Doing it, plural with die → -en
+~ Das schlafende Kind liegt im Bett|The sleeping child is lying in bed
+! a boiled egg|ein gekochtes Ei
+! the sleeping dog|der schlafende Hund
+w erfinden,Gegenstand,Werkzeug,Gerät,zerstören,schützen,Wissenschaft,Forschung
+
+# 42|B1.2|Die Frau, deren Hund bellt|whose: dessen and deren|describe people through what they have|pro_05|Bolzano B1.2b
+> whose = dessen or deren
+Look back at the owner, not at the thing owned.
+| owner | whose
+| der Mann | dessen
+| die Frau | deren
+| das Kind | dessen
+| die Leute | deren
+* Der Mann, _dessen_ Auto kaputt ist, … = The man whose car is broken …
+* Die Frau, _deren_ Hund bellt, … = The woman whose dog is barking …
+> No article after it
+dessen and deren never change, and they replace the article.
+* das Kind, _dessen Mutter_ hier arbeitet = the child whose mother works here
+? Der Mann, ___ Auto kaputt ist, wartet.|dessen,deren,der|The man whose car is broken is waiting.|Owner der Mann → dessen
+? Die Frau, ___ Hund bellt, wohnt oben.|deren,dessen,die|The woman whose dog is barking lives upstairs.|Owner die Frau → deren
+? Das Kind, ___ Mutter Ärztin ist, ist krank.|dessen,deren,das|The child whose mother is a doctor is ill.|Owner das Kind → dessen
+? Die Leute, ___ Haus brennt, rufen um Hilfe.|deren,dessen,denen|The people whose house is burning call for help.|Owner in the plural → deren
+? Ich kenne einen Autor, dessen ___ sehr gut sind.|Bücher,die Bücher,Büchern|I know an author whose books are very good.|No article after dessen
+? Eine Firma, ___ Chef niemand kennt?|deren,dessen,der|A company whose boss nobody knows?|Owner die Firma → deren
+? Der Nachbar, ___ ich helfe, ist alt.|dem,dessen,den|The neighbour I'm helping is old.|No owner here: helfen + dative → dem
+? Der Film, ___ Ende ich vergessen habe, war lang.|dessen,deren,den|The film whose ending I've forgotten was long.|Owner der Film → dessen
+~ Das ist der Mann dessen Auto kaputt ist|That is the man whose car is broken
+! the woman whose dog is barking|die Frau, deren Hund bellt
+! the man whose car is broken|der Mann, dessen Auto kaputt ist
+w Beziehung,Vorurteil,Verdacht,eifersüchtig,Stimme,ähnlich,bewundern,verraten
+
+# 43|B1.2|Du brauchst nicht zu warten|brauchen + zu, da, worin|say what isn't necessary and explain formally|vinf_01|Bolzano B1.2b
+> nicht brauchen … zu = nicht müssen
+It only works with nicht, kein or nur.
+* Du _brauchst nicht zu_ warten. = You don't need to wait.
+* Du _brauchst nur_ anzurufen. = You only need to call.
+> da = since, as
+It means weil but sounds more formal. It often starts the sentence.
+* _Da_ es spät war, gingen wir nach Hause. = As it was late, we went home.
+> worin, darin: in what, in it
+| question | answer
+| Worin liegt das Problem? | Das Problem liegt darin, dass …
+| Worum geht es? | Es geht darum, dass …
+* Der Vorteil liegt _darin_, _dass_ es billig ist. = The advantage is that it's cheap.
+? Du brauchst nicht ___.|zu kommen,kommen zu,gekommen|You don't need to come.|brauchen … zu + infinitive
+? Sie ___ nur zu fragen.|brauchen,müssen,sollen|You only need to ask.|With zu → brauchen. Modals take no zu
+? ___ das Geschäft geschlossen war, gingen wir wieder.|Da,Deshalb,Denn|As the shop was closed, we left again.|Cause at the start, verb at the end → da
+? ___ liegt der Unterschied?|Worin,Wohin,Woran|What does the difference consist in?|liegen in → worin
+? Der Vorteil liegt ___, dass es schnell geht.|darin,daran,damit|The advantage is that it's quick.|liegen in → darin, dass
+? Ich brauche heute nicht ___.|einzukaufen,zu einkaufen,einkaufen|I don't need to shop today.|Separable: ein + zu + kaufen
+? Da ich morgen früh aufstehen ___, gehe ich ins Bett.|muss,müssen,muss ich|As I have to get up early tomorrow, I'm going to bed.|da sends the verb to the end
+? ___ geht es in dem Buch?|Worum,Worin,Darum|What is the book about?|es geht um → worum
+~ Du brauchst keine Angst zu haben|You don't need to be afraid
+! You don't need to wait|Du brauchst nicht zu warten/Sie brauchen nicht zu warten/Ihr braucht nicht zu warten
+! What is it about?|Worum geht es
+w Voraussetzung,Bedeutung,Zweifel,Ausnahme,Gesetz,Behörde,unterschreiben,offensichtlich
+
+# 44|B1.2|Was wird morgen sein?|the future|predict, promise and guess|vf_01|Bolzano B1.2b
+> werden + infinitive
+The infinitive goes to the end.
+| who | werden
+| ich | werde
+| du | wirst
+| er / sie / es | wird
+| wir / sie | werden
+| ihr | werdet
+* Ich _werde_ dich nie _vergessen_. = I will never forget you.
+> Often you don't need it
+With a time word, the present is enough.
+* Morgen _fahre_ ich nach Köln. = Tomorrow I'm going to Cologne.
+> So when do you use it?
+| use | example
+| prediction | Es wird regnen.
+| promise | Ich werde dir helfen.
+| guess about now | Er wird wohl krank sein.
+> werden has three jobs
+* Ich _werde_ Lehrer. = I'm becoming a teacher.
+* Ich _werde_ anrufen. = I will call.
+* Ich _werde_ gefragt. = I'm being asked.
+? Ich ___ dir morgen helfen.|werde,wird,will werden|I will help you tomorrow.|ich → werde
+? Es wird bald ___.|regnen,geregnet,regnet|It will rain soon.|werden + infinitive
+? Du ___ das schon schaffen.|wirst,wird,würdest|You'll manage it.|du → wirst
+? Er ist nicht da. Er wird wohl krank ___.|sein,ist,gewesen|He's not here. He's probably ill.|A guess: wird wohl + infinitive
+? In zwanzig Jahren ___ alle Autos elektrisch fahren.|werden,wird,wurden|In twenty years all cars will be electric.|Plural → werden
+? Sie möchte Ärztin ___.|werden,sein werden,geworden|She wants to become a doctor.|Alone, werden means become
+? Das Haus wird nächstes Jahr ___.|gebaut,bauen,baut|The house will be built next year.|A house is built: passive → participle
+? ___ ihr uns besuchen?|Werdet,Werden,Wird|Will you all visit us?|ihr → werdet
+~ Ich werde dich nie vergessen|I will never forget you
+! It will rain|Es wird regnen
+! I will help you|Ich werde dir helfen/Ich werde Ihnen helfen/Ich werde euch helfen
+w Herausforderung,Nachhaltigkeit,Regierung,Gesellschaft,Wirtschaft,verschwenden,ersetzen,erwarten
 ''';

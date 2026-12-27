@@ -247,6 +247,12 @@ class Engine {
   Unit get current => course[min(open, course.length) - 1];
   String get levelName => current.level;
 
+  /// What follows [u]: the next unit, or the last one again.
+  Unit after(Unit u) => course[min(u.n, course.length - 1)];
+
+  /// Skips ahead by choice. Everything before [u] stays open.
+  void jumpTo(Unit u) => open = max(open, u.n);
+
   /// Next step of [u] not done yet; checkpoint once all are done.
   UnitStep nextStep(Unit u) => UnitStep.values.firstWhere(
     (s) => !(done[u.n]?.contains(s) ?? false),
@@ -922,7 +928,7 @@ class LevelCheck {
   final Set<String> _used = {};
   final List<int> _spots = [];
   bool _spotting = false;
-  int _unit = 8;
+  int _unit = (1 + course.length) ~/ 2;
   int asked = 0;
   bool done = false;
 

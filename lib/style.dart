@@ -33,7 +33,9 @@ abstract final class Pal {
   'A1.1' => (Pal.yellow, Pal.ink),
   'A1.2' => (Pal.blue, Pal.paper),
   'A2.1' => (Pal.red, Pal.paper),
-  _ => (Pal.pink, Pal.ink),
+  'A2.2' => (Pal.pink, Pal.ink),
+  'B1.1' => (const Color(0xFFFF8A3D), Pal.ink),
+  _ => (const Color(0xFF9FD8C6), Pal.ink),
 };
 
 /// Jost is a variable font, so weight has to be set on its axis too.

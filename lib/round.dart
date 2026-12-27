@@ -773,11 +773,10 @@ class _RoundScreenState extends State<RoundScreen>
         'Then the checkpoint again',
         () => _e.plan(plan.unit, UnitStep.practice),
       ),
-      StepPlan() when plan.step == UnitStep.checkpoint => (
-        'Next unit',
-        _e.current.concept,
-        () => _e.plan(_e.current, _e.nextStep(_e.current)),
-      ),
+      StepPlan() when plan.step == UnitStep.checkpoint => () {
+        final n = _e.after(plan.unit);
+        return ('Next unit', n.concept, () => _e.plan(n, _e.nextStep(n)));
+      }(),
       StepPlan() => () {
         final n = plan.step == UnitStep.words && wordsLeft > 0
             ? UnitStep.words

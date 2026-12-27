@@ -181,7 +181,7 @@ class _PathTabState extends State<PathTab> {
                 ],
                 const SizedBox(height: 20),
                 Text(
-                  'B1 is not built yet.',
+                  'The path ends at B1 for now.',
                   textAlign: TextAlign.center,
                   style: jost(16, 500, color: Pal.dim),
                 ),
@@ -400,12 +400,25 @@ class _PathTabState extends State<PathTab> {
                     style: jost(17, 600, color: open ? on : Pal.paper),
                   ),
                   const SizedBox(height: 10),
-                  if (!open)
+                  if (!open) ...[
                     Text(
-                      'Opens after unit ${u.n - 1}, or test out of the level.',
+                      'Opens after unit ${u.n - 1}. In a hurry? Jump in: the '
+                      'units you skip stay open.',
                       style: jost(16, 500, color: Pal.paper),
-                    )
-                  else
+                    ),
+                    const SizedBox(height: 10),
+                    Block(
+                      onTap: () {
+                        _e.jumpTo(u);
+                        widget.store.save();
+                      },
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      child: Text(
+                        'Start here anyway',
+                        style: jost(18, 800, color: Pal.ink),
+                      ),
+                    ),
+                  ] else
                     for (final s in UnitStep.values) _step(u, s),
                 ],
               ),
@@ -561,7 +574,7 @@ class _MeTabState extends State<MeTab> {
                       children: [
                         Icon(
                           Icons.workspace_premium,
-                          size: 52,
+                          size: 40,
                           color: e.badges.contains(l)
                               ? levelColor(l).$1
                               : Pal.faint,

@@ -174,6 +174,14 @@ void main() {
     expect(store.engine.box(store.engine.savedWords.single), 1);
   });
 
+  testWidgets('jump to a locked unit', (t) async {
+    final store = await open(t, unit: 15);
+    await tap(t, find.text('29. Könntest du mir helfen?'));
+    await tap(t, find.text('Start here anyway'));
+    expect(store.engine.open, 29);
+    expect(find.text('Unit 29: Learn'), findsOneWidget);
+  });
+
   testWidgets('add an unknown word by hand', (t) async {
     final store = await open(t, unit: 1);
     await tap(t, find.text('Words').last);
@@ -188,7 +196,7 @@ void main() {
   });
 
   testWidgets('every task and lesson fits a tiny phone', (t) async {
-    final store = await open(t, unit: 28, size: const Size(320, 568));
+    final store = await open(t, unit: 44, size: const Size(320, 568));
     final e = store.engine;
     Item id(String s) => itemsById[s]!;
     e.cards['w:Schlüssel'] = Card(box: 2, due: DateTime(2026));

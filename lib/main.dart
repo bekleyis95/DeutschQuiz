@@ -103,7 +103,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'A course from A1 to A2 in short rounds. First, about twenty '
+                'A course from A1 to B1 in short rounds. First, about twenty '
                 'questions find out which topics you already know.',
                 style: jost(19, 500, color: Pal.paper),
               ),
