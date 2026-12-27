@@ -486,3 +486,4 @@
 6|unvermeidlich|inevitable
 6|vergeblich|in vain
 6|großzügig|generous
+1|Lampe|lamp

@@ -18,12 +18,22 @@ abstract final class Pal {
 /// Each kind of task has its own world: background, then text on it.
 (Color, Color) worldOf(Format f) => switch (f) {
   Format.toEnglish || Format.toGerman => (Pal.yellow, Pal.ink),
-  Format.type || Format.cloze => (const Color(0xFFFF8A3D), Pal.ink),
+  Format.type ||
+  Format.cloze ||
+  Format.translate => (const Color(0xFFFF8A3D), Pal.ink),
   Format.article => (Pal.paper, Pal.ink),
   Format.gap || Format.past => (Pal.blue, Pal.paper),
   Format.plural => (const Color(0xFF9FD8C6), Pal.ink),
   Format.order => (Pal.red, Pal.paper),
   Format.match => (Pal.pink, Pal.ink),
+};
+
+/// Each level has its own colour on the path.
+(Color, Color) levelColor(String level) => switch (level) {
+  'A1.1' => (Pal.yellow, Pal.ink),
+  'A1.2' => (Pal.blue, Pal.paper),
+  'A2.1' => (Pal.red, Pal.paper),
+  _ => (Pal.pink, Pal.ink),
 };
 
 /// Jost is a variable font, so weight has to be set on its axis too.
@@ -154,5 +164,32 @@ class BigButton extends StatelessWidget {
         if (sub != null) Text(sub!, style: jost(15, 500, color: on)),
       ],
     ),
+  );
+}
+
+/// A flat progress bar.
+class Bar extends StatelessWidget {
+  const Bar(
+    this.value, {
+    super.key,
+    this.color = Pal.yellow,
+    this.back = Pal.faint,
+    this.height = 10,
+    this.label,
+  });
+  final double value;
+  final Color color;
+  final Color back;
+  final double height;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) => LinearProgressIndicator(
+    value: value.clamp(0, 1),
+    minHeight: height,
+    borderRadius: BorderRadius.zero,
+    color: color,
+    backgroundColor: back,
+    semanticsLabel: label,
   );
 }

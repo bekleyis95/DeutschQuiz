@@ -1,8 +1,9 @@
 # Language data
 
-`lib/open_data.dart` is adapted from the sources below and is licensed under
+`lib/open_data.dart` and `assets/dict.txt` are adapted from the sources below and
+are licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you share
-it, keep this credit and the same licence.
+them, keep this credit and the same licence.
 
 | Source | Used for | Licence |
 |---|---|---|
@@ -18,7 +19,10 @@ with example sentences from [Tatoeba](https://tatoeba.org) contributors
 **Changes made:** we chose the words and their levels, shortened the meanings,
 dropped anything the sources disagree on, and turned sentences into gap tasks.
 
-The gap sentences with grammar notes and the word-order sentences in
-`lib/content.dart` were written for this app and are not from these sources.
+The lessons and exercises in `lib/course_data.dart` were written for this app.
+Their grammar reference was [Grimm Grammar](https://coerll.utexas.edu/gg/) by
+COERLL, The University of Texas at Austin
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Each lesson links
+to the matching page.
 
 The Jost font (`assets/fonts`) is under the SIL Open Font License.

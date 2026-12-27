@@ -6,9 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'check.dart';
 import 'engine.dart';
 import 'home.dart';
-import 'round.dart';
 import 'shapes.dart';
 import 'style.dart';
 
@@ -103,7 +103,8 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                'Eight quick questions find your level.',
+                'A course from A1 to A2 in short rounds. First, about twenty '
+                'questions find out which topics you already know.',
                 style: jost(19, 500, color: Pal.paper),
               ),
               const Spacer(),
@@ -111,7 +112,7 @@ class WelcomeScreen extends StatelessWidget {
                 label: 'Find my level',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => RoundScreen.placement(store: store),
+                    builder: (_) => CheckScreen(store: store),
                   ),
                 ),
               ),

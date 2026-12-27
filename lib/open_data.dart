@@ -490,6 +490,7 @@ const openWords = '''
 6|a|unvermeidlich|inevitable
 6|a|vergeblich|in vain
 6|a|großzügig|generous
+1|die|Lampe|lamp
 ''';
 
 /// level|article|noun|plural|English
@@ -695,6 +696,7 @@ const openPlurals = '''
 6|das|Hindernis|Hindernisse|obstacle
 6|die|Ausnahme|Ausnahmen|exception
 6|die|Behörde|Behörden|authority
+1|die|Lampe|Lampen|lamp
 ''';
 
 /// level|infinitive|hat or ist|participle|English

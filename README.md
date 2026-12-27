@@ -1,51 +1,44 @@
 # Blitz Deutsch
 
-A one-minute German quiz for Mac and iPhone that adapts to you.
+A German course from A1 to A2, played in rounds of one or two minutes. Flutter app for Mac and iPhone.
+
+- **Path:** 28 units in order, A1.1 to A2.2. Each has four steps: Learn (short concept cards, each used straight away), Words, Practice (mixed with older topics) and a Checkpoint with three lives. Pass it to open the next unit.
+- **Level check:** about 20 questions that jump up and down through the course's own topics, spot-check what was skipped, and show a map of what is known, shaky and still to come. "Test out" on the path skips a whole level.
+- **My words:** tap any German word in a lesson or answer to look it up offline and save it, or add your own. The quiz moves each word from recognising to recalling, using it in a sentence and writing it.
+- **Playing:** XP with a daily goal, streak, combos, stars, three quests a day, a badge per level, and a poster that gains a shape for everything learned.
+
+On a Mac: keys 1-9 answer, Enter continues, Esc leaves.
 
 ## Run it
 
-You need a Mac with [Flutter](https://docs.flutter.dev/get-started/install/macos) and Xcode.
+Needs [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer and Xcode.
 
 ```bash
 flutter run -d macos
 ```
 
-For an iPhone, plug it in, open `ios/Runner.xcworkspace` once in Xcode and pick
-your Apple ID under Signing & Capabilities, then:
+For iPhone, open `ios/Runner.xcworkspace` once, choose your Apple ID under Signing & Capabilities, plug in the phone, then:
 
 ```bash
 flutter run --release
 ```
 
-## How it adapts
+## Where things are
 
-- **Level:** eight opening questions place you; each skill (words, articles,
-  grammar, word order) then moves on its own, aiming for about 3 in 4 right.
-- **Memory:** misses return within minutes, known items after 1, 3, 7, 16 and
-  then 40 days.
-- **Difficulty:** words go from recognising, to recalling, to typing. Knowing a
-  word unlocks its plural, past tense and a real sentence with it.
-- **Focus:** finishing three rounds in a row adds a question (up to 12). Leaving
-  midway removes one (down to 4).
+| | |
+|---|---|
+| `lib/course_data.dart` | The course: lessons, exercises, theme words. Plain text, easy to edit |
+| `lib/content.dart` | Turns that text into units and items |
+| `lib/engine.dart` | Scheduling, rounds, unlocking, quests, level check. No Flutter |
+| `lib/home.dart`, `round.dart`, `check.dart`, `dictionary.dart` | The screens |
+| `lib/open_data.dart`, `assets/dict.txt` | Generated from open data. Don't edit by hand |
+| `tool/` | `words.txt` and the two scripts that generate those files |
 
-Progress is saved on each device and does not sync between Mac and iPhone.
+Tests: `flutter test`
 
-## Changing it
+## Sources
 
-- `tool/words.txt`: which words, at which level
-- `lib/content.dart`: grammar gaps and word-order sentences, one per line
-- `lib/shapes.dart`, `lib/style.dart`: the look
-- `lib/engine.dart`: what gets asked, and when
-- `lib/round.dart`, `lib/home.dart`: screens
-
-**Copy progress report** under My progress gives a summary to paste to Claude,
-to add material and reshape the app around your weak spots.
-
-On a Mac keyboard: `1`–`9` answer, `Enter` continues, `Esc` leaves.
-
-## Where the German comes from
-
-Meanings, genders, plurals, verb forms and example sentences come from open data
-(Wiktionary, Tatoeba and others), see [DATA_LICENSE.md](DATA_LICENSE.md). After
-editing `tool/words.txt`, download the three files named at the top of
-`tool/build_content.py` and run it to rebuild `lib/open_data.dart`.
+- **Order of topics:** the Goethe-Institut's [Deutsch Online A1 overview](https://lernen.goethe.de/deutschonline/A1/PDF/EN/deutschonline_Your_course_at_a_glance.pdf) and the University of Bolzano's syllabi [A1.1](https://guide.unibz.it/assets/languages/language-courses/syllabi-single-modules/Syllabi-Deutsch/Syllabus_Deutsch_A1.1_v2.pdf), A1.2, A2.1 and A2.2. Only the order was used, none of their text.
+- **Grammar:** written for this app with [Grimm Grammar](https://coerll.utexas.edu/gg/) (COERLL, UT Austin, CC BY) as the reference. Every lesson links to its page there.
+- **Words and dictionary:** Wiktionary, Tatoeba and others, see [DATA_LICENSE.md](DATA_LICENSE.md).
+- **Method:** testing yourself and spacing it out are the two techniques rated most effective in [Dunlosky's review](https://www.aft.org/ae/fall2013/dunlosky); mixing topics and explaining why are rated promising.

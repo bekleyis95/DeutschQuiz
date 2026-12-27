@@ -1,11 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:blitz_deutsch/content.dart';
 import 'package:blitz_deutsch/engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Item word(String g) => allItems.firstWhere((i) => i.id == 'w:$g');
+Item word(String g) => itemsById['w:$g']!;
 
 void main() {
   var now = DateTime(2026, 1, 1, 12);
@@ -13,32 +14,51 @@ void main() {
       Engine(random: Random(seed), clock: () => now)..place(1);
   setUp(() => now = DateTime(2026, 1, 1, 12));
 
-  group('content', () {
-    test('ids and meanings are unique', () {
-      expect(allItems.map((i) => i.id).toSet().length, allItems.length);
-      final words = allItems.where((i) => i.id.startsWith('w:'));
-      expect(words.map((i) => i.english).toSet().length, words.length);
-    });
-    test('every item is well formed', () {
-      for (final i in allItems) {
-        expect(i.level, inInclusiveRange(1, maxLevel), reason: i.id);
-        if (i.skill == Skill.article) {
-          expect(['der', 'die', 'das'], contains(i.article), reason: i.id);
-        }
-        if (i.skill == Skill.grammar) {
-          if (i.needs == null) {
-            expect('___'.allMatches(i.german).length, 1, reason: i.id);
+  Outcome play(Engine e, Plan p, {int miss = 0}) {
+    var wrong = 0;
+    for (final q in p.stops.whereType<Question>()) {
+      if (q.format == Format.match) {
+        e.finishMatch(q, {});
+        continue;
+      }
+      final ok = wrong >= miss;
+      if (!ok) wrong++;
+      e.answer(q, ok);
+    }
+    return e.finish(p, mistakes: wrong);
+  }
+
+  group('course', () {
+    test('28 complete units in order', () {
+      expect(course.length, 28);
+      expect(levels, ['A1.1', 'A1.2', 'A2.1', 'A2.2']);
+      for (final (n, u) in course.indexed) {
+        expect(u.n, n + 1);
+        expect(u.cards.length, greaterThanOrEqualTo(2), reason: u.concept);
+        expect(u.exercises.where((i) => i.id[0] == 'g').length, 8);
+        expect(u.exercises.where((i) => i.id[0] == 'o'), isNotEmpty);
+        expect(u.exercises.where((i) => i.id[0] == 'x'), isNotEmpty);
+        expect(u.words.length, 8);
+        for (final c in u.cards) {
+          expect(c.table.map((r) => r.length).toSet().length, lessThan(2));
+          for (final (g, _) in c.examples) {
+            expect('_'.allMatches(g).length.isEven, isTrue, reason: g);
           }
-          expect(i.options.toSet().length, i.options.length, reason: i.id);
-          expect(i.options.length, greaterThanOrEqualTo(3), reason: i.id);
         }
       }
     });
-    test('every level has every skill', () {
-      for (var l = 1; l <= maxLevel; l++) {
-        for (final s in Skill.values) {
-          expect(allItems.any((i) => i.level == l && i.skill == s), isTrue);
-        }
+    test('ids are unique', () {
+      expect(itemsById.length, allItems.length);
+      expect(allWords.map((i) => i.english).toSet().length, allWords.length);
+    });
+    test('the dictionary knows every course word', () {
+      final dict = File('assets/dict.txt').readAsLinesSync();
+      final heads = {for (final l in dict) l.split('|').first};
+      for (final w in allWords) {
+        expect(heads, contains(w.german.replaceFirst('sich ', '')));
+      }
+      for (final l in dict) {
+        expect(l.split('|').length, l.startsWith('=') ? 2 : 6, reason: l);
       }
     });
   });
@@ -46,146 +66,254 @@ void main() {
   test('every question contains its own answer', () {
     final e = make();
     for (final i in allItems) {
-      final q = e.ask(i);
-      expect(q.check(q.answer), isTrue, reason: i.id);
-      if (q.format == Format.order) {
-        expect([...q.options]..sort(), i.german.split(' ')..sort());
-      } else {
-        expect(q.options.where((o) => o == q.answer).length, 1, reason: i.id);
-        expect(q.options.toSet().length, q.options.length, reason: i.id);
+      for (var b = 0; b < 4; b++) {
+        e.cards[i.id] = Card(box: b, due: now);
+        final q = e.ask(i);
+        expect(q.check(q.answer), isTrue, reason: i.id);
+        if (q.format == Format.order) {
+          expect([...q.options]..sort(), i.german.split(' ')..sort());
+        } else if (!q.typed) {
+          expect(q.options.where((o) => o == q.answer).length, 1);
+          expect(q.options.toSet().length, q.options.length, reason: i.id);
+          expect(q.options.length, greaterThanOrEqualTo(3), reason: i.id);
+        }
       }
     }
   });
 
-  test('typing accepts ae/ss, articles and case, but not wrong words', () {
+  test('typing forgives keyboards, not mistakes', () {
     final q = Question(word('Schlüssel'), Format.type, const []);
     expect(q.check('schluessel'), isTrue);
     expect(q.check(' der Schlüssel '), isTrue);
     expect(q.check('Schlussel'), isFalse);
-    expect(
-      Question(word('groß'), Format.type, const []).check('gross'),
-      isTrue,
+    final x = Question(
+      itemsById['x:Kannst du mir helfen']!,
+      Format.translate,
+      const [],
     );
-    expect(
-      Question(word('sich bewerben'), Format.type, const []).check('bewerben'),
-      isTrue,
-    );
+    expect(x.check('kannst du mir helfen?'), isTrue);
+    expect(x.check('kannst du mich helfen'), isFalse);
   });
 
-  test('a word moves from recognising to recalling to typing', () {
+  test('a word climbs: recognise, recall, sentence, write', () {
     final e = make();
-    final i = word('Hund');
-    expect(e.ask(i).format, Format.toEnglish);
-    e.answer(e.ask(i), true);
-    expect(e.ask(i).format, Format.toGerman);
-    e.answer(e.ask(i), true);
-    expect(e.ask(i).format, Format.type);
-    e.answer(e.ask(i), false);
-    expect(e.ask(i).format, Format.toEnglish);
+    final w = word('Schlüssel');
+    final seen = <Format>[];
+    for (var n = 0; n < 4; n++) {
+      final q = e.ask(w);
+      seen.add(q.format);
+      e.answer(q, true);
+    }
+    expect(seen, [
+      Format.toEnglish,
+      Format.toGerman,
+      Format.cloze,
+      Format.type,
+    ]);
   });
 
-  test('sentences, plurals and past wait for the word itself', () {
+  test('steps open in order and a checkpoint opens the next unit', () {
     final e = make();
-    for (var n = 0; n < 60; n++) {
-      for (final q in e.buildRound()) {
-        if (q.format == Format.match) continue;
-        final needs = q.item.needs;
-        if (needs != null) expect(e.cards[needs], isNotNull);
-        e.answer(q, true);
+    final u = course.first;
+    expect(e.stepOpen(u, UnitStep.words), isFalse);
+    play(e, e.plan(u, UnitStep.learn));
+    expect(e.nextStep(u), UnitStep.words);
+    play(e, e.plan(u, UnitStep.words));
+    expect(e.wordsMet(u), 4);
+    expect(e.stepDone(u, UnitStep.words), isFalse);
+    play(e, e.plan(u, UnitStep.words));
+    expect(e.stepDone(u, UnitStep.words), isTrue);
+    play(e, e.plan(u, UnitStep.practice));
+
+    final fail = play(e, e.plan(u, UnitStep.checkpoint), miss: 3);
+    expect(fail.passed, isFalse);
+    expect(e.isOpen(course[1]), isFalse);
+    final pass = play(e, e.plan(u, UnitStep.checkpoint), miss: 1);
+    expect(pass.stars, 2);
+    expect(pass.unlocked, course[1]);
+  });
+
+  test('new words are shown before they are asked', () {
+    final met = <String>{};
+    for (final s in make().plan(course[2], UnitStep.words).stops) {
+      if (s is MeetStop) met.add(s.word.id);
+      if (s is Question) {
+        for (final i in s.pairs.isEmpty ? [s.item] : s.pairs) {
+          expect(met, contains(i.id));
+        }
       }
-      e.finishRound();
-      now = now.add(const Duration(hours: 12));
     }
-    final kinds = e.cards.keys.map((k) => k[0]).toSet();
-    expect(kinds, containsAll(['w', 'a', 'g', 'c', 'p', 't', 'o']));
   });
 
-  test('wrong plurals and participles look believable', () {
-    expect(wrongPlurals('Hund', 'Hunde'), isNot(contains('Hunde')));
-    expect(wrongPlurals('Haus', 'Häuser'), contains('Häuse'));
-    expect(weakParticiple('gehen'), 'gegeht');
-    expect(weakParticiple('verlieren'), 'verliert');
-    expect(weakParticiple('gewinnen'), 'gewinnt');
-    expect(weakParticiple('anrufen'), 'angeruft');
-  });
-
-  test('a miss returns in the next session, a hit waits', () {
+  test('practice mixes in older things that are due', () {
     final e = make();
-    e.answer(e.ask(word('Hund')), false);
-    e.answer(e.ask(word('Katze')), true);
-    now = now.add(const Duration(hours: 1));
-    final ids = e.buildRound().map((q) => q.item.id).toList();
-    expect(ids, contains('w:Hund'));
-    expect(ids, isNot(contains('w:Katze')));
+    for (var n = 0; n < 2; n++) {
+      play(e, e.plan(course.first, UnitStep.learn));
+    }
+    now = now.add(const Duration(days: 30));
+    final units = {
+      for (final q
+          in e.plan(course[4], UnitStep.practice).stops.whereType<Question>())
+        q.item.unit,
+    };
+    expect(units, containsAll([1, 5]));
   });
 
-  test('rounds are the right size, with no repeated base', () {
+  test('passing a level test skips the level', () {
     final e = make();
-    for (var n = 0; n < 200; n++) {
-      final all = e.buildRound();
-      final r = all.where((q) => q.format != Format.match).toList();
-      expect(r.length, e.roundLength);
-      expect(all.length - r.length, lessThanOrEqualTo(1));
-      expect(r.map((q) => q.item.base).toSet().length, r.length);
-      for (final q in r) {
-        e.answer(q, n.isEven);
+    final out = play(e, e.levelTest('A1.1'), miss: 2);
+    expect(out.badge, 'A1.1');
+    expect(e.open, 9);
+    final no = make();
+    expect(play(no, no.levelTest('A1.1'), miss: 4).passed, isFalse);
+    expect(no.open, 1);
+  });
+
+  test('the whole course can be played to the end', () {
+    final e = make();
+    var guard = 0;
+    while (e.badges.length < 4 && guard++ < 400) {
+      final u = course.firstWhere((u) => !e.isPassed(u));
+      expect(e.isOpen(u), isTrue);
+      play(e, e.plan(u, e.nextStep(u)));
+      now = now.add(const Duration(hours: 5));
+    }
+    expect(e.badges, levels.toSet());
+    expect(e.review().stops, isNotEmpty);
+  });
+
+  group('my words', () {
+    test('own word: saved, met, quizzed, kept', () {
+      final e = make();
+      final w = e.saveOwn(
+        german: 'Feierabend',
+        article: 'der',
+        english: 'end of the working day',
+        sentence: 'Endlich Feierabend!',
+        sentenceEnglish: 'Finally done for the day!',
+      );
+      expect(w.sentence, 'Endlich ___!');
+      final first = e.myWords().stops;
+      expect(first.first, isA<MeetStop>());
+      expect(
+        first.whereType<Question>().map((q) => q.format),
+        containsAll([Format.toEnglish, Format.article]),
+      );
+      play(e, e.myWords());
+      final copy = Engine(clock: () => now)
+        ..load(jsonDecode(jsonEncode(e.toJson())) as Map<String, dynamic>);
+      expect(copy.savedWords.single.english, 'end of the working day');
+      expect(copy.box(copy.savedWords.single), 1);
+      copy.deleteWord(copy.savedWords.single);
+      expect(copy.cards.keys.where((k) => k.contains('Feierabend')), isEmpty);
+    });
+    test('saving a course word keeps one shared memory', () {
+      final e = make();
+      expect(e.saveOwn(german: 'Hund', english: 'dog').id, 'w:Hund');
+      expect(e.saveOwn(german: 'Hund', english: 'scoundrel').id, 'u:Hund');
+    });
+  });
+
+  group('level check', () {
+    /// Answers as someone who knows every unit up to [level], minus [holes].
+    LevelCheck run(int level, {Set<int> holes = const {}, int seed = 1}) {
+      final c = make(seed).levelCheck();
+      final r = Random(seed);
+      while (!c.done) {
+        final q = c.next();
+        final n = q.item.unit;
+        final knows = n <= level && !holes.contains(n);
+        c.answer(knows ? r.nextDouble() < .95 : r.nextDouble() < 1 / 3);
       }
-      e.finishRound();
-      now = now.add(const Duration(hours: 9));
+      return c;
     }
+
+    test('lands close to the truth', () {
+      for (final level in [0, 3, 8, 14, 20, 28]) {
+        var off = 0.0, asked = 0;
+        for (var s = 0; s < 200; s++) {
+          final c = run(level, seed: s);
+          off += (c.start - min(level + 1, 28)).abs();
+          asked += c.asked;
+        }
+        expect(off / 200, lessThan(2.5), reason: 'level $level');
+        expect(asked / 200, lessThan(26));
+      }
+    });
+    test('knowing nothing is quick and starts at unit 1', () {
+      final c = make().levelCheck();
+      while (!c.done) {
+        c.next();
+        c.answer(false, dontKnow: true);
+      }
+      expect(c.start, 1);
+      expect(c.asked, lessThan(6));
+    });
+    test('finds shaky spots below the level', () {
+      final c = make().levelCheck();
+      while (!c.done) {
+        c.answer(c.next().item.unit < 20);
+      }
+      expect(c.start, 20);
+      expect(c.result[19], Known.yes);
+      expect(c.result.values, contains(Known.assumed));
+      expect(c.result[28], isNot(Known.yes));
+    });
   });
 
-  test('round length grows with finishing and shrinks with quitting', () {
+  test('daily quests pay once', () {
     final e = make();
-    for (var n = 0; n < 3; n++) {
-      e.finishRound();
+    var paid = 0;
+    for (var n = 0; n < 12; n++) {
+      final p = e.plan(course.first, UnitStep.learn);
+      var combo = 0;
+      for (final q in p.stops.whereType<Question>()) {
+        e.answer(q, true, combo: ++combo + n);
+      }
+      paid += e.finish(p).quests.length;
     }
-    expect(e.roundLength, 7);
+    expect(paid, inInclusiveRange(2, 3));
+  });
+
+  test('round length and streak', () {
+    final e = make();
+    for (var n = 0; n < 4; n++) {
+      e.finish(const ReviewPlan([]));
+    }
+    expect(e.roundLength, 8);
+    expect(e.currentStreak, 1);
+    now = now.add(const Duration(days: 1));
+    e.finish(const ReviewPlan([]));
+    expect(e.currentStreak, 2);
+    now = now.add(const Duration(days: 2));
+    expect(e.currentStreak, 0);
     for (var n = 0; n < 20; n++) {
       e.quitRound();
     }
     expect(e.roundLength, Engine.minRound);
   });
 
-  test('a strong player climbs, a struggling one does not', () {
-    double play(double chance) {
-      final e = make(), r = Random(3);
-      for (var n = 0; n < 60; n++) {
-        for (final q in e.buildRound()) {
-          e.answer(q, r.nextDouble() < chance);
-        }
-        now = now.add(const Duration(days: 1));
-      }
-      return e.overall;
-    }
-
-    expect(play(.95), greaterThan(3));
-    expect(play(.4), lessThan(1.6));
-  });
-
-  test('streak counts days and expires', () {
-    final e = make()..finishRound();
-    e.finishRound();
-    expect(e.currentStreak, 1);
-    now = now.add(const Duration(days: 1));
-    e.finishRound();
-    expect(e.currentStreak, 2);
-    now = now.add(const Duration(days: 2));
-    expect(e.currentStreak, 0);
-    e.finishRound();
-    expect(e.currentStreak, 1);
-  });
-
-  test('progress survives saving', () {
-    final e = make();
-    for (final q in e.buildRound()) {
-      e.answer(q, false);
-    }
-    e.finishRound();
-    final json = jsonEncode(e.toJson());
-    final copy = Engine(clock: () => now)
-      ..load(jsonDecode(json) as Map<String, dynamic>);
-    expect(jsonEncode(copy.toJson()), json);
-    expect(copy.report(), contains('Trouble:'));
+  test('progress from the first version is carried over', () {
+    final e = Engine(clock: () => now)
+      ..load({
+        'v': 1,
+        'placed': true,
+        'xp': 300,
+        'rounds': 9,
+        'len': 7,
+        'streak': 3,
+        'combo': 5,
+        'day': '2025-12-31',
+        'row': 1,
+        'rating': {'vocab': 2.0},
+        'cards': {
+          'w:Hund': {'b': 2, 'd': 0, 's': 3, 'w': 1},
+          'c:Hund': {'b': 1, 'd': 0, 's': 1, 'w': 0},
+        },
+      });
+    expect(e.xp, 300);
+    expect(e.box(word('Hund')), 2);
+    expect(e.placed, isFalse);
+    expect(e.due.map((i) => i.id), ['w:Hund']);
   });
 }
